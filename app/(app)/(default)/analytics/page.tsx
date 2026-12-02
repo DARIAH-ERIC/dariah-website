@@ -97,7 +97,7 @@ async function Analytics(): Promise<ReactNode> {
 	return (
 		<div className="mbs-12 flex flex-col gap-y-16">
 			{latest != null ? (
-				<dl className="grid gap-6 sm:grid-cols-2">
+				<dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					<Figure
 						change={formatChange(latest.visits, previous?.visits)}
 						label={t("Visits in {month}", { month: formatMonth(latest.month) })}
@@ -110,6 +110,11 @@ async function Analytics(): Promise<ReactNode> {
 							value={format.number(latest.uniqueVisitors)}
 						/>
 					) : null}
+					<Figure
+						change={formatChange(latest.pageViews, previous?.pageViews)}
+						label={t("Page views in {month}", { month: formatMonth(latest.month) })}
+						value={format.number(latest.pageViews)}
+					/>
 				</dl>
 			) : null}
 
@@ -136,6 +141,9 @@ async function Analytics(): Promise<ReactNode> {
 										{t("Unique visitors")}
 									</th>
 								) : null}
+								<th className="py-3 ps-6 text-end" scope="col">
+									{t("Page views")}
+								</th>
 								{hasSearches ? (
 									<th className="py-3 ps-6 text-end" scope="col">
 										{t("Searches")}
@@ -157,6 +165,7 @@ async function Analytics(): Promise<ReactNode> {
 											{month.uniqueVisitors != null ? format.number(month.uniqueVisitors) : t("n/a")}
 										</td>
 									) : null}
+									<td className="py-3 ps-6 text-end">{format.number(month.pageViews)}</td>
 									{hasSearches ? (
 										<td className="py-3 ps-6 text-end">
 											{month.searches != null ? format.number(month.searches) : t("n/a")}
@@ -180,7 +189,7 @@ async function Analytics(): Promise<ReactNode> {
 				</h2>
 				<p>
 					{t(
-						"A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound.",
+						"A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound. A page view is counted each time a page is opened, including when it is opened again during the same visit.",
 					)}
 				</p>
 				{hasSearches ? (
@@ -202,14 +211,20 @@ interface FigureProps {
 	change: string | null;
 }
 
-/** A headline figure: proportional digits, since it stands alone rather than in a column. */
+/**
+ * A headline figure: proportional digits, since it stands alone rather than in a column. Its size is capped by the
+ * width of its box, so a six-digit number - e.g. a month's page views - stays on one line in three columns. In two
+ * columns, a last figure on a row of its own spans both, rather than leave a gap.
+ */
 function Figure(props: Readonly<FigureProps>): ReactNode {
 	const { label, value, change } = props;
 
 	return (
-		<div className="flex flex-col gap-y-2 bg-background-muted p-8">
+		<div className="@container flex flex-col gap-y-2 bg-background-muted p-8 sm:max-lg:odd:last:col-span-2">
 			<dt className="text-caption text-text-weak">{label}</dt>
-			<dd className="order-first font-heading text-display font-bold">{value}</dd>
+			<dd className="order-first font-heading text-display text-[min(var(--text-display),100cqi*2/9)] font-bold">
+				{value}
+			</dd>
 			{change != null ? <dd className="text-small text-text-weak">{change}</dd> : null}
 		</div>
 	);
@@ -220,7 +235,8 @@ function AnalyticsSkeleton(): ReactNode {
 
 	return (
 		<Skeleton className="mbs-12 flex flex-col gap-y-16" label={t("Loading analytics…")}>
-			<div className="grid gap-6 sm:grid-cols-2">
+			<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				<SkeletonShape className="block-44" />
 				<SkeletonShape className="block-44" />
 				<SkeletonShape className="block-44" />
 			</div>
