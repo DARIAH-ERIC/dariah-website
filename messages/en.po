@@ -746,6 +746,11 @@ msgid "Unique visitors in {month}"
 msgstr "Unique visitors in {month}"
 
 #: app/(app)/(default)/analytics/page.tsx
+msgctxt "2AsON3"
+msgid "Page views in {month}"
+msgstr "Page views in {month}"
+
+#: app/(app)/(default)/analytics/page.tsx
 msgctxt "-mv46A"
 msgid "Per month"
 msgstr "Per month"
@@ -762,6 +767,11 @@ msgid "Month"
 msgstr "Month"
 
 #: app/(app)/(default)/analytics/page.tsx
+msgctxt "-NmCFj"
+msgid "Page views"
+msgstr "Page views"
+
+#: app/(app)/(default)/analytics/page.tsx
 msgctxt "pFZfPa"
 msgid "n/a"
 msgstr "n/a"
@@ -772,9 +782,9 @@ msgid "About these numbers"
 msgstr "About these numbers"
 
 #: app/(app)/(default)/analytics/page.tsx
-msgctxt "Xpcxj4"
-msgid "A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound."
-msgstr "A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound."
+msgctxt "t49D_A"
+msgid "A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound. A page view is counted each time a page is opened, including when it is opened again during the same visit."
+msgstr "A visit is a series of page views without a break of more than 30 minutes. The website does not set cookies, so a visitor is recognised by their browser and network for one day at most: someone who returns on another day is counted as another unique visitor. Unique visitors per month are therefore an upper bound. A page view is counted each time a page is opened, including when it is opened again during the same visit."
 
 #: app/(app)/(default)/analytics/page.tsx
 msgctxt "gzYrWh"

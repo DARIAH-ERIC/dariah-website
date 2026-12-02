@@ -31,6 +31,7 @@ export interface MonthlyVisits {
 	 * its `config.ini.php`.
 	 */
 	uniqueVisitors: number | null;
+	pageViews: number;
 	/**
 	 * Searches on the search page and the resource catalogue. `null` for months before the first with any, which are
 	 * taken to be before searches were tracked.
@@ -58,12 +59,12 @@ const MonthKeySchema = v.pipe(v.string(), v.regex(/^\d{4}-\d{2}$/));
 const MonthsResponseSchema = v.record(MonthKeySchema, MonthSchema);
 
 const ActionsMonthSchema = v.union([
-	v.object({ nb_searches: v.optional(v.number(), 0) }),
+	v.object({ nb_pageviews: v.optional(v.number(), 0), nb_searches: v.optional(v.number(), 0) }),
 	/** A month without actions. */
 	v.pipe(
 		v.tuple([]),
 		v.transform(() => {
-			return { nb_searches: 0 };
+			return { nb_pageviews: 0, nb_searches: 0 };
 		}),
 	),
 ]);
@@ -124,8 +125,8 @@ async function callMatomo(method: string, params: Record<string, string>): Promi
 }
 
 /**
- * Visits, unique visitors and searches per month, oldest first, ending with the current month, which is still in
- * progress. `null` when no matomo token or site id is configured.
+ * Visits, unique visitors, page views and searches per month, oldest first, ending with the current month, which is
+ * still in progress. `null` when no matomo token or site id is configured.
  *
  * Matomo archives the current month's reports periodically - by default at most every 15 minutes, or on its cron job's
  * schedule - so an hour's cache leaves the numbers about an hour behind at most.
@@ -148,19 +149,21 @@ export async function getMonthlyVisits(): Promise<Array<MonthlyVisits> | null> {
 		return null;
 	}
 
-	const searches = v.parse(ActionsMonthsResponseSchema, actions);
+	const actionsByMonth = v.parse(ActionsMonthsResponseSchema, actions);
 	let isSearchTracked = false;
 
 	return Object.entries(v.parse(MonthsResponseSchema, visits))
 		.toSorted(([a], [b]) => a.localeCompare(b))
 		.map(([month, value]) => {
-			const monthSearches = searches[month]?.nb_searches ?? 0;
+			const monthActions = actionsByMonth[month];
+			const monthSearches = monthActions?.nb_searches ?? 0;
 			isSearchTracked ||= monthSearches > 0;
 
 			return {
 				month,
 				visits: value.nb_visits,
 				uniqueVisitors: value.nb_uniq_visitors ?? null,
+				pageViews: monthActions?.nb_pageviews ?? 0,
 				searches: isSearchTracked ? monthSearches : null,
 			};
 		});
