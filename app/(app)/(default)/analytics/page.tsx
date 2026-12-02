@@ -9,6 +9,7 @@ import {
 	SearchAnalytics,
 	SearchAnalyticsSkeleton,
 } from "#/app/(app)/(default)/analytics/_components/search-analytics.tsx";
+import { TopPages, TopPagesSkeleton } from "#/app/(app)/(default)/analytics/_components/top-pages.tsx";
 import { VisitsChart, VisitsChartSkeleton } from "#/app/(app)/(default)/analytics/_components/visits-chart.tsx";
 import { PageHeader } from "#/components/page-header.tsx";
 import { Skeleton, SkeletonShape } from "#/components/ui/skeleton.tsx";
@@ -178,7 +179,11 @@ async function Analytics(): Promise<ReactNode> {
 				</div>
 			</section>
 
-			{/* Read separately, so the visits do not wait for it. */}
+			{/* Read separately, so the visits do not wait for them. */}
+			<Suspense fallback={<TopPagesSkeleton />}>
+				<TopPages />
+			</Suspense>
+
 			<Suspense fallback={<SearchAnalyticsSkeleton />}>
 				<SearchAnalytics />
 			</Suspense>

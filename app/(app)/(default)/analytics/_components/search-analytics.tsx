@@ -1,6 +1,7 @@
 import { useFormatter, useExtracted as useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 
+import { UsageTable } from "#/app/(app)/(default)/analytics/_components/usage-table.tsx";
 import {
 	useOpportunitySourceLabels,
 	useOpportunityStatusLabels,
@@ -156,62 +157,6 @@ function PageSearches(
 				/>
 			</div>
 		</section>
-	);
-}
-
-interface UsageTableProps {
-	caption: string;
-	/** The last is the count's, aligned to the end. */
-	columns: ReadonlyArray<string>;
-	empty: string;
-	rows: ReadonlyArray<{ key: string; cells: ReadonlyArray<string>; value: number }>;
-}
-
-/** A ranked list, as a table under its caption, or a note saying there is nothing to list yet. */
-function UsageTable(props: Readonly<UsageTableProps>): ReactNode {
-	const { caption, columns, empty, rows } = props;
-
-	const format = useFormatter();
-
-	return (
-		<div className="overflow-x-auto">
-			<table className="text-start inline-full">
-				<caption className="pbe-3 text-start font-bold">{caption}</caption>
-				<thead>
-					<tr className="border-be-2 border-stroke-strong">
-						{columns.map((column, index) => (
-							<th
-								key={column}
-								className={index === columns.length - 1 ? "py-3 ps-6 text-end" : "py-3 pe-6 text-start"}
-								scope="col"
-							>
-								{column}
-							</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.length > 0 ? (
-						rows.map((row) => (
-							<tr key={row.key} className="border-be border-stroke-weak">
-								{row.cells.map((cell, index) => (
-									<td key={columns[index]} className="py-3 pe-6 text-start wrap-anywhere">
-										{cell}
-									</td>
-								))}
-								<td className="py-3 ps-6 text-end tabular-nums">{format.number(row.value)}</td>
-							</tr>
-						))
-					) : (
-						<tr>
-							<td className="py-3 text-text-weak" colSpan={columns.length}>
-								{empty}
-							</td>
-						</tr>
-					)}
-				</tbody>
-			</table>
-		</div>
 	);
 }
 
