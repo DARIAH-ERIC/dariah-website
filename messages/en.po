@@ -111,6 +111,7 @@ msgid "Previous page"
 msgstr "Previous page"
 
 #: app/(app)/(default)/_components/pagination.tsx
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
 #: app/(app)/(default)/search/_components/type-labels.ts
 #: components/related-content.tsx
 msgctxt "wFmAFC"
@@ -325,6 +326,7 @@ msgid "Featured funding call"
 msgstr "Featured funding call"
 
 #: app/(app)/(default)/(index)/page.tsx
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
 #: app/(app)/(default)/news/_components/news-list.tsx
 #: app/(app)/(default)/news/(list)/layout.tsx
 #: app/(app)/(default)/news/(list)/page.tsx
@@ -682,6 +684,73 @@ msgctxt "YGsaPk"
 msgid "Loading search analytics…"
 msgstr "Loading search analytics…"
 
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+msgctxt "b8Qtt2"
+msgid "The pages viewed most often over the past {days} days. Pages which no longer exist are left out."
+msgstr "The pages viewed most often over the past {days} days. Pages which no longer exist are left out."
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+msgctxt "kADmgy"
+msgid "Most viewed pages"
+msgstr "Most viewed pages"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/analytics/page.tsx
+msgctxt "-NmCFj"
+msgid "Page views"
+msgstr "Page views"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+msgctxt "V_HwuQ"
+msgid "No page views have been tracked yet."
+msgstr "No page views have been tracked yet."
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: components/breadcrumbs.tsx
+msgctxt "ejEGdx"
+msgid "Home"
+msgstr "Home"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/analytics/page.tsx
+msgctxt "GZJpDf"
+msgid "Analytics"
+msgstr "Analytics"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/events/calendar/page.tsx
+#: app/(app)/(default)/events/page.tsx
+msgctxt "ZvKSfJ"
+msgid "Events"
+msgstr "Events"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/events/calendar/page.tsx
+msgctxt "0GYcsb"
+msgid "Events calendar"
+msgstr "Events calendar"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/network/working-groups/_components/working-group-list.tsx
+#: app/(app)/(default)/network/working-groups/(list)/inactive/page.tsx
+#: app/(app)/(default)/network/working-groups/(list)/layout.tsx
+msgctxt "oaZuYz"
+msgid "Past Working Groups"
+msgstr "Past Working Groups"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+#: app/(app)/(default)/projects/_components/project-list.tsx
+#: app/(app)/(default)/projects/(list)/inactive/page.tsx
+#: app/(app)/(default)/projects/(list)/layout.tsx
+msgctxt "3OeIt4"
+msgid "Past Projects"
+msgstr "Past Projects"
+
+#: app/(app)/(default)/analytics/_components/top-pages.tsx
+msgctxt "AOSeEo"
+msgid "Loading the most viewed pages…"
+msgstr "Loading the most viewed pages…"
+
 #: app/(app)/(default)/analytics/_components/visits-chart.tsx
 #: app/(app)/(default)/analytics/page.tsx
 msgctxt "AqRInY"
@@ -709,11 +778,6 @@ msgstr "Visits: {count}"
 msgctxt "DUOuxN"
 msgid "Unique visitors: {count}"
 msgstr "Unique visitors: {count}"
-
-#: app/(app)/(default)/analytics/page.tsx
-msgctxt "GZJpDf"
-msgid "Analytics"
-msgstr "Analytics"
 
 #: app/(app)/(default)/analytics/page.tsx
 msgctxt "Xvdfi8"
@@ -765,11 +829,6 @@ msgstr "{month} is still in progress."
 msgctxt "TBovrx"
 msgid "Month"
 msgstr "Month"
-
-#: app/(app)/(default)/analytics/page.tsx
-msgctxt "-NmCFj"
-msgid "Page views"
-msgstr "Page views"
 
 #: app/(app)/(default)/analytics/page.tsx
 msgctxt "pFZfPa"
@@ -937,21 +996,10 @@ msgid "Next event"
 msgstr "Next event"
 
 #: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "0GYcsb"
-msgid "Events calendar"
-msgstr "Events calendar"
-
-#: app/(app)/(default)/events/calendar/page.tsx
 #: app/(app)/(default)/events/page.tsx
 msgctxt "3Lz20O"
 msgid "Conferences, workshops, webinars and training events organised by DARIAH-EU and its community."
 msgstr "Conferences, workshops, webinars and training events organised by DARIAH-EU and its community."
-
-#: app/(app)/(default)/events/calendar/page.tsx
-#: app/(app)/(default)/events/page.tsx
-msgctxt "ZvKSfJ"
-msgid "Events"
-msgstr "Events"
 
 #: app/(app)/(default)/events/calendar/page.tsx
 #: app/(app)/(default)/events/page.tsx
@@ -1268,13 +1316,6 @@ msgctxt "D6m9La"
 msgid "Active Working Groups"
 msgstr "Active Working Groups"
 
-#: app/(app)/(default)/network/working-groups/_components/working-group-list.tsx
-#: app/(app)/(default)/network/working-groups/(list)/inactive/page.tsx
-#: app/(app)/(default)/network/working-groups/(list)/layout.tsx
-msgctxt "oaZuYz"
-msgid "Past Working Groups"
-msgstr "Past Working Groups"
-
 #: app/(app)/(default)/network/working-groups/(list)/layout.tsx
 msgctxt "1MgzM6"
 msgid "Working group status"
@@ -1403,13 +1444,6 @@ msgstr "Articles"
 msgctxt "Xuaaqj"
 msgid "Active Projects"
 msgstr "Active Projects"
-
-#: app/(app)/(default)/projects/_components/project-list.tsx
-#: app/(app)/(default)/projects/(list)/inactive/page.tsx
-#: app/(app)/(default)/projects/(list)/layout.tsx
-msgctxt "3OeIt4"
-msgid "Past Projects"
-msgstr "Past Projects"
 
 #: app/(app)/(default)/projects/_components/project-list.tsx
 msgctxt "gWc5Mu"
@@ -1701,11 +1735,6 @@ msgstr "{count, plural, one {Contributing author} other {Contributing authors}}"
 msgctxt "52XlLM"
 msgid "{count, plural, one {Editor} other {Editors}}"
 msgstr "{count, plural, one {Editor} other {Editors}}"
-
-#: components/breadcrumbs.tsx
-msgctxt "ejEGdx"
-msgid "Home"
-msgstr "Home"
 
 #: components/breadcrumbs.tsx
 msgctxt "ByoZDD"

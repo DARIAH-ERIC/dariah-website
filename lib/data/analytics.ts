@@ -13,14 +13,23 @@ export const analyticsMonths = 12;
 /** How many days, up to and including today, the analytics page reports searches and filters for. */
 export const searchAnalyticsDays = 90;
 
+/** How many days, up to and including today, the analytics page reports the most viewed pages for. */
+export const topPagesDays = 90;
+
+/**
+ * Pages read from matomo for the most viewed pages, more than the page lists: it only lists those which still exist,
+ * see `getTopPages`.
+ */
+const maxTopPageCandidates = 100;
+
 /**
  * Keywords are only listed when searched in at least this many visits: they are free text, which may say who searched
  * for them, and the analytics page is public.
  */
 export const minKeywordVisits = 3;
 
-/** How many keywords, and filter values, the analytics page lists per page at most. */
-const maxRows = 15;
+/** How many keywords, filter values and pages the analytics page lists per table at most. */
+export const maxRows = 15;
 
 export interface MonthlyVisits {
 	/** `YYYY-MM`, in the time zone of the site in matomo. */
@@ -84,6 +93,9 @@ const EventRowSchema = v.object({
 const EventsResponseSchema = v.array(
 	v.object({ ...EventRowSchema.entries, subtable: v.optional(v.array(EventRowSchema), []) }),
 );
+
+/** Flattened page urls. Only actual pages have a `url`: not the row summing up those cut off when archiving. */
+const PageUrlsResponseSchema = v.array(v.object({ nb_hits: v.number(), url: v.optional(v.string()) }));
 
 /**
  * Calls a method of Matomo's reporting api for the site. `null` when no matomo token or site id is configured.
@@ -252,4 +264,55 @@ export async function getSearchAnalytics(): Promise<Array<PageSearchAnalytics> |
 			filters: filters.toSorted((a, b) => b.selections - a.selections).slice(0, maxRows),
 		};
 	});
+}
+
+export interface PageViews {
+	/** The page's path, e.g. `/news/some-news-item`. */
+	pathname: string;
+	pageViews: number;
+}
+
+/**
+ * The most viewed pages over the last `topPagesDays` days, most viewed first: up to `maxTopPageCandidates` of them, for
+ * the caller to keep those which still exist. Not-found pages are tracked with the url requested - see `trackNotFound`
+ *
+ * - So a broken link, or a bot probing for some other software, may well be among them. `null` when no matomo token or
+ *   site id is configured.
+ *
+ * Page views are tracked without search params other than a campaign's, see `getPageViewUrl`: those few are summed up
+ * by path.
+ */
+export async function getTopPages(): Promise<Array<PageViews> | null> {
+	"use cache: remote";
+	cacheLife("hours");
+
+	const data = await callMatomo("Actions.getPageUrls", {
+		period: "range",
+		date: `last${String(topPagesDays)}`,
+		flat: "1",
+		filter_sort_column: "nb_hits",
+		filter_sort_order: "desc",
+		filter_limit: String(maxTopPageCandidates),
+	});
+
+	if (data == null) {
+		return null;
+	}
+
+	const pageViews = new Map<string, number>();
+
+	for (const row of v.parse(PageUrlsResponseSchema, data)) {
+		const url = row.url != null ? URL.parse(row.url) : null;
+
+		if (url == null) {
+			continue;
+		}
+
+		const pathname = url.pathname;
+		pageViews.set(pathname, (pageViews.get(pathname) ?? 0) + row.nb_hits);
+	}
+
+	return Array.from(pageViews, ([pathname, views]) => {
+		return { pathname, pageViews: views };
+	}).toSorted((a, b) => b.pageViews - a.pageViews);
 }
