@@ -13,6 +13,7 @@ import { TopPages, TopPagesSkeleton } from "#/app/(app)/(default)/analytics/_com
 import { VisitsChart, VisitsChartSkeleton } from "#/app/(app)/(default)/analytics/_components/visits-chart.tsx";
 import { PageHeader } from "#/components/page-header.tsx";
 import { Skeleton, SkeletonShape } from "#/components/ui/skeleton.tsx";
+import { env } from "#/configs/env.config.ts";
 import { analyticsMonths, getMonthlyVisits } from "#/lib/data/analytics.ts";
 import { createMetadata } from "#/lib/metadata.ts";
 import { href } from "#/lib/navigation/href.ts";
@@ -43,12 +44,22 @@ export default function AnalyticsPage(_props: Readonly<AnalyticsPageProps>): Rea
 						count: String(analyticsMonths),
 					})}
 				</p>
-				<Suspense fallback={<AnalyticsSkeleton />}>
-					<Analytics />
-				</Suspense>
+				{env.NEXT_PUBLIC_APP_MATOMO_ID == null ? (
+					<AnalyticsUnavailable />
+				) : (
+					<Suspense fallback={<AnalyticsSkeleton />}>
+						<Analytics />
+					</Suspense>
+				)}
 			</div>
 		</Main>
 	);
+}
+
+function AnalyticsUnavailable(): ReactNode {
+	const t = useTranslations();
+
+	return <p className="mbs-12">{t("Analytics are not configured for this website.")}</p>;
 }
 
 function toDate(month: string): Date {
@@ -65,7 +76,7 @@ async function Analytics(): Promise<ReactNode> {
 	const months = await getMonthlyVisits();
 
 	if (months == null) {
-		return <p className="mbs-12">{t("Analytics are not configured for this website.")}</p>;
+		return <AnalyticsUnavailable />;
 	}
 
 	/** Months are formatted in utc, since they are calendar months, not instants. */

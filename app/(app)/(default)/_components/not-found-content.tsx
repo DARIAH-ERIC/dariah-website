@@ -14,7 +14,7 @@ export function NotFoundContent(): ReactNode {
 	const t = useTranslations();
 
 	return (
-		<Main className="px-main pbs-20 pbe-24">
+		<Main className="px-main pbs-20 pbe-24 min-block-svh">
 			<div className="max-inline-measure">
 				<p aria-hidden={true} className="font-heading text-display text-text-accent">
 					404
