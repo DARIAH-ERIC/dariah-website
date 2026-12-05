@@ -60,7 +60,7 @@ export async function generateMetadata(props: Readonly<DariahProjectPageProps>):
  */
 export default function DariahProjectPage(props: Readonly<DariahProjectPageProps>): ReactNode {
 	return (
-		<Main className="px-main">
+		<Main className="px-main min-block-svh">
 			<Suspense
 				fallback={
 					<PageHeaderSkeleton parent={href({ pathname: "/projects" })}>

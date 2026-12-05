@@ -76,10 +76,12 @@ export function FeaturedImage(props: Readonly<FeaturedImageProps>): ReactNode {
 		);
 	}
 
+	const needsCompactSlot = isCompact && (image.width == null || image.height == null);
+
 	return (
-		<figure className={isCompact ? "me-auto max-inline-[min(18rem,100%)]" : undefined}>
+		<figure className={cn(isCompact && "me-auto max-inline-[min(18rem,100%)]", needsCompactSlot && "inline-72")}>
 			<ApiImage
-				className="ms-auto me-auto border border-stroke-weak inline-auto"
+				className={cn("ms-auto me-auto border border-stroke-weak", needsCompactSlot && "object-contain inline-full")}
 				{...loading}
 				image={image}
 				/**
@@ -88,6 +90,7 @@ export function FeaturedImage(props: Readonly<FeaturedImageProps>): ReactNode {
 				 * a fixed 1.5rem a side - and a compact one by its 18rem slot.
 				 */
 				sizes={isCompact ? "18rem" : "(min-width: 48rem) min(90vw, 104rem), calc(100vw - 3rem)"}
+				style={needsCompactSlot ? { aspectRatio: image.aspectRatio ?? 1 } : undefined}
 			/>
 			<Caption content={image.caption} license={image.license} />
 		</figure>

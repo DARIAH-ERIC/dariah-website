@@ -897,6 +897,31 @@ msgctxt "pX8Y8h"
 msgid "View as"
 msgstr "View as"
 
+#: app/(app)/(default)/events/_components/month-calendar.tsx
+msgctxt "AxDOiG"
+msgid "Months"
+msgstr "Months"
+
+#: app/(app)/(default)/events/_components/month-calendar.tsx
+msgctxt "3tcBM8"
+msgid "Previous month:"
+msgstr "Previous month:"
+
+#: app/(app)/(default)/events/_components/month-calendar.tsx
+msgctxt "X9TjYl"
+msgid "Next month:"
+msgstr "Next month:"
+
+#: app/(app)/(default)/events/_components/month-calendar.tsx
+msgctxt "09Asxl"
+msgid "No events this month."
+msgstr "No events this month."
+
+#: app/(app)/(default)/events/_components/month-calendar.tsx
+msgctxt "kkpP2k"
+msgid "today"
+msgstr "today"
+
 #: app/(app)/(default)/events/_components/subscribe-menu.tsx
 #: app/(app)/(default)/newsletters/_components/subscribe-form.tsx
 msgctxt "gczcC5"
@@ -1006,31 +1031,6 @@ msgstr "Conferences, workshops, webinars and training events organised by DARIAH
 msgctxt "7d_WoU"
 msgid "Add the events to your calendar, or follow them in a feed reader."
 msgstr "Add the events to your calendar, or follow them in a feed reader."
-
-#: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "AxDOiG"
-msgid "Months"
-msgstr "Months"
-
-#: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "3tcBM8"
-msgid "Previous month:"
-msgstr "Previous month:"
-
-#: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "X9TjYl"
-msgid "Next month:"
-msgstr "Next month:"
-
-#: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "09Asxl"
-msgid "No events this month."
-msgstr "No events this month."
-
-#: app/(app)/(default)/events/calendar/page.tsx
-msgctxt "kkpP2k"
-msgid "today"
-msgstr "today"
 
 #: app/(app)/(default)/events/page.tsx
 msgctxt "XydFUQ"

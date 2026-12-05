@@ -91,7 +91,7 @@ export async function generateMetadata(props: Readonly<MemberOrPartnerPageProps>
  */
 export default function MemberOrPartnerPage(props: Readonly<MemberOrPartnerPageProps>): ReactNode {
 	return (
-		<Main>
+		<Main className="min-block-svh">
 			<Suspense
 				fallback={
 					<PageHeaderSkeleton

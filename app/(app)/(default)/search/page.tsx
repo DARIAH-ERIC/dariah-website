@@ -84,7 +84,7 @@ export default async function SearchPage(props: Readonly<SearchPageProps>): Prom
 	}
 
 	return (
-		<Main className="px-main pbs-8 pbe-24">
+		<Main className="px-main pbs-8 pbe-24 min-block-svh">
 			<Breadcrumbs current={href({ pathname: "/search" })} label={page.title} />
 			<h1 className="mbs-14 text-title-1 max-inline-title">{page.title}</h1>
 			<ContentBlocks blocks={page.content} className="mbs-8 max-inline-measure" />
@@ -354,7 +354,7 @@ function SearchForm(props: Readonly<{ query: string; type?: WebsiteDocumentType 
 					</div>
 					{/* Overlaps the input's focus ring by its own border, so the two make one 3px seam rather than 5px. */}
 					<button
-						className="relative -ms-0.5 border-2 border-stroke-accent bg-background-accent-strong px-8 font-heading font-bold text-text-inverse focus-visible-outline hover:bg-background-base hover:text-text-accent"
+						className="relative -ms-0.5 border-2 border-stroke-accent bg-background-accent-strong px-8 font-heading font-bold text-text-inverse focus-visible-outline min-inline-32 hover:bg-background-base hover:text-text-accent"
 						type="submit"
 					>
 						{t("Search")}

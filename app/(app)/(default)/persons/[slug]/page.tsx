@@ -92,7 +92,7 @@ export async function generateMetadata(props: Readonly<PersonPageProps>): Promis
  */
 export default function PersonPage(props: Readonly<PersonPageProps>): ReactNode {
 	return (
-		<Main className="px-main pbs-8 pbe-24">
+		<Main className="px-main pbs-8 pbe-24 min-block-svh">
 			<Suspense fallback={<PersonSkeleton />}>
 				<PersonContent params={props.params} />
 			</Suspense>

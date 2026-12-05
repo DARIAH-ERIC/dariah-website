@@ -66,34 +66,34 @@ export async function Breadcrumbs(props: Readonly<BreadcrumbsProps>): Promise<Re
 				/>
 			) : null}
 			<nav aria-label={t("Breadcrumbs")}>
-				<ol className="flex flex-wrap items-baseline gap-x-2 text-caption uppercase" role="list">
-					<li className="flex items-baseline gap-x-2">
+				<ol className="flex items-baseline gap-x-2 text-caption uppercase" role="list">
+					<li className="flex shrink-0 items-baseline gap-x-2">
 						<Link className="text-text-accent focus-visible-outline hover:underline" href={home}>
 							{t("Home")}
 						</Link>
 						<Separator />
 					</li>
 					{section != null ? (
-						<li className="flex items-baseline gap-x-2">
-							<span>{section.label}</span>
+						<li className="flex items-baseline gap-x-2 min-inline-0">
+							<span className="truncate">{section.label}</span>
 							<Separator />
 						</li>
 					) : null}
 					{parent != null && parentItem != null ? (
-						<li className="flex items-baseline gap-x-2">
-							<Link className="text-text-accent focus-visible-outline hover:underline" href={parent}>
+						<li className="flex items-baseline gap-x-2 min-inline-0">
+							<Link className="truncate text-text-accent focus-visible-outline hover:underline" href={parent}>
 								{parentItem.label}
 							</Link>
 							<Separator />
 						</li>
 					) : null}
-					<li>
+					<li className="min-inline-0">
 						{label != null ? (
-							<span aria-current="page" className="text-text-strong">
+							<span aria-current="page" className="block truncate text-text-strong">
 								{label}
 							</span>
 						) : (
-							<SkeletonText className="inline-40" />
+							<SkeletonText className="inline-40 max-inline-full" />
 						)}
 					</li>
 				</ol>
