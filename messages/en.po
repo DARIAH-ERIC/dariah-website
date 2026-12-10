@@ -1374,6 +1374,16 @@ msgctxt "-os9A5"
 msgid "Thank you! Please check your inbox to confirm your subscription."
 msgstr "Thank you! Please check your inbox to confirm your subscription."
 
+#: app/(app)/(default)/newsletters/_components/newsletter-archive.tsx
+msgctxt "7AG8-D"
+msgid "Newsletter archive"
+msgstr "Newsletter archive"
+
+#: app/(app)/(default)/newsletters/_components/newsletter-archive.tsx
+msgctxt "7ia5m2"
+msgid "Loading newsletter archive…"
+msgstr "Loading newsletter archive…"
+
 #: app/(app)/(default)/newsletters/_components/subscribe-form.tsx
 msgctxt "hJZwTS"
 msgid "Email address"
@@ -1388,11 +1398,6 @@ msgstr "Subscribing…"
 msgctxt "s3-zER"
 msgid "Subscribe to the newsletter"
 msgstr "Subscribe to the newsletter"
-
-#: app/(app)/(default)/newsletters/page.tsx
-msgctxt "7AG8-D"
-msgid "Newsletter archive"
-msgstr "Newsletter archive"
 
 #: app/(app)/(default)/persons/[slug]/page.tsx
 msgctxt "MbFYjH"

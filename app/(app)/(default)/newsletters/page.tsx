@@ -1,16 +1,17 @@
-import { ExternalLinkIcon } from "lucide-react";
 import type { Metadata } from "next";
-import { useFormatter, useExtracted as useTranslations } from "next-intl";
 import { getExtracted as getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { type ReactNode, useId } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { Main } from "#/app/(app)/(default)/_components/main.tsx";
+import {
+	NewsletterArchive,
+	NewsletterArchiveSkeleton,
+} from "#/app/(app)/(default)/newsletters/_components/newsletter-archive.tsx";
 import { SubscribeForm } from "#/app/(app)/(default)/newsletters/_components/subscribe-form.tsx";
 import { ContentBlocks } from "#/components/content-blocks.tsx";
 import { ContentLayout } from "#/components/content-layout.tsx";
 import { PageHeader } from "#/components/page-header.tsx";
-import type { Newsletter } from "#/lib/api/schemas.ts";
 import { getNewsletters } from "#/lib/data/newsletters.ts";
 import { getPageBySlug } from "#/lib/data/pages.ts";
 import { createMetadata } from "#/lib/metadata.ts";
@@ -46,10 +47,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewslettersPage(_props: Readonly<NewslettersPageProps>): Promise<ReactNode> {
 	const t = await getTranslations();
 
-	const [page, privacyNotice, items] = await Promise.all([
+	const [page, privacyNotice] = await Promise.all([
 		getPageBySlug("newsletters"),
 		getPageBySlug("newsletters-privacy-notice"),
-		getNewsletters(),
 	]);
 
 	if (page == null) {
@@ -73,7 +73,9 @@ export default async function NewslettersPage(_props: Readonly<NewslettersPagePr
 					</section>
 				</ContentLayout>
 			</div>
-			<NewsletterArchive items={items} />
+			<Suspense fallback={<NewsletterArchiveSkeleton />}>
+				<NewsletterArchiveSection />
+			</Suspense>
 			{privacyNotice != null ? (
 				<section className="px-main pbs-16 pbe-24">
 					{/** The notice's content opens with a heading of its own, so its page title only names the section. */}
@@ -85,70 +87,9 @@ export default async function NewslettersPage(_props: Readonly<NewslettersPagePr
 	);
 }
 
-interface NewsletterArchiveProps {
-	items: Array<Newsletter>;
-}
+/** The archive, fetched on its own so the page above it does not wait for the mailing provider. */
+async function NewsletterArchiveSection(): Promise<ReactNode> {
+	const items = await getNewsletters();
 
-/**
- * Past issues, newest first, grouped by the year they were sent in. The subject line already names the month, so an
- * issue is listed by it alone. An issue which has not been sent has no archive page yet, and is left out.
- */
-function NewsletterArchive(props: Readonly<NewsletterArchiveProps>): ReactNode {
-	const { items } = props;
-
-	const t = useTranslations();
-	const format = useFormatter();
-
-	const headingId = useId();
-
-	const sent = items
-		.filter((item): item is Newsletter & { send_time: string } => item.send_time != null)
-		.toSorted((a, z) => z.send_time.localeCompare(a.send_time));
-
-	if (sent.length === 0) {
-		return null;
-	}
-
-	const years = new Map<number, typeof sent>();
-
-	for (const item of sent) {
-		const year = new Date(item.send_time).getUTCFullYear();
-		years.set(year, [...(years.get(year) ?? []), item]);
-	}
-
-	return (
-		<section
-			aria-labelledby={headingId}
-			className="border-bs border-be border-stroke-weak bg-background-subtle px-main pbs-12 pbe-20"
-		>
-			<h2 className="text-title-1" id={headingId}>
-				{t("Newsletter archive")}
-			</h2>
-			<div className="mbs-10 flex flex-col gap-y-12">
-				{Array.from(years, ([year, issues]) => (
-					<section key={year}>
-						<h3 className="mbe-5 text-title-3">{year}</h3>
-						<ul className="grid grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),1fr))] gap-x-5 gap-y-3" role="list">
-							{issues.map((item) => (
-								<li key={item.id} className="flex">
-									<a
-										className="group flex items-start justify-between gap-x-4 bg-background-base px-5 py-4 shadow-card-edge focus-visible-outline inline-full hover:text-text-accent"
-										href={item.archive_url}
-									>
-										<span className="flex flex-col gap-y-1">
-											<span className="font-medium">{item.subject_line}</span>
-											<time className="text-small text-text-weak" dateTime={item.send_time}>
-												{format.dateTime(new Date(item.send_time), { dateStyle: "long" })}
-											</time>
-										</span>
-										<ExternalLinkIcon aria-hidden={true} className="mbs-1 shrink-0 text-icon-accent block-4 inline-4" />
-									</a>
-								</li>
-							))}
-						</ul>
-					</section>
-				))}
-			</div>
-		</section>
-	);
+	return <NewsletterArchive items={items} />;
 }
