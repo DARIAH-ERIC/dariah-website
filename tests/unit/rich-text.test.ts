@@ -9,6 +9,7 @@ import {
 	identifyHeadings,
 	isEmptyRichTextDocument,
 	numberFootnotes,
+	parseDiagramStructure,
 	parseQuoteAttribution,
 	toPlainText,
 } from "#/lib/rich-text.ts";
@@ -117,6 +118,19 @@ describe("toPlainText", () => {
 		expect(toPlainText(paragraph(text("DARIAH"), text("-EU")))).toBe("DARIAH-EU");
 		expect(toPlainText(null)).toBe("");
 		expect(toPlainText({ type: "doc", content: [paragraph()] })).toBe("");
+	});
+
+	test("leaves code blocks out", () => {
+		const content: JSONContent = {
+			type: "doc",
+			content: [
+				paragraph(text("Run")),
+				{ type: "codeBlock", attrs: { language: "bash" }, content: [text("echo hello")] },
+				paragraph(text("to greet.")),
+			],
+		};
+
+		expect(toPlainText(content)).toBe("Run to greet.");
 	});
 });
 
@@ -291,5 +305,81 @@ describe("quoteBlock", () => {
 
 		expect(node.firstChild?.type.name).toBe("quoteBlock");
 		expect(node.firstChild?.attrs).toEqual(attrs);
+	});
+});
+
+describe("code blocks and diagrams", () => {
+	test("keep their attributes when the renderer's schema reads the json", () => {
+		const caption = { type: "doc", content: [paragraph(text("Two nodes."))] };
+		const diagramAttrs = {
+			syntax: "graphviz",
+			source: "digraph { a -> b }",
+			alt: "a points to b",
+			caption,
+			svg: "<svg></svg>",
+			structure: {
+				title: null,
+				isDirected: true,
+				nodes: ["a", "b"],
+				edges: [{ from: "a", to: "b", label: null }],
+				groups: [],
+			},
+		};
+		const schema = getSchema(createRichTextExtensions());
+		const node = schema.nodeFromJSON({
+			type: "doc",
+			content: [
+				{ type: "codeBlock", attrs: { language: "sparql" }, content: [text("SELECT * WHERE { ?s ?p ?o }")] },
+				{ type: "diagram", attrs: diagramAttrs },
+			],
+		});
+
+		expect(node.child(0).type.name).toBe("codeBlock");
+		expect(node.child(0).attrs.language).toBe("sparql");
+		expect(node.child(0).textContent).toBe("SELECT * WHERE { ?s ?p ?o }");
+		expect(node.child(1).type.name).toBe("diagram");
+		expect(node.child(1).attrs).toEqual(diagramAttrs);
+	});
+});
+
+describe("parseDiagramStructure", () => {
+	test("reads the structure the api derives from the drawing", () => {
+		const structure = {
+			title: "How records travel",
+			isDirected: true,
+			nodes: ["Source", "Metadata", "Repository"],
+			edges: [
+				{ from: "Source", to: "Metadata", label: "harvested" },
+				{ from: "Metadata", to: "Repository", label: null },
+			],
+			groups: [{ label: "Ingest", nodes: ["Source", "Metadata"] }],
+		};
+
+		expect(parseDiagramStructure(structure)).toEqual(structure);
+	});
+
+	test("has nothing to show for a missing, malformed or empty structure", () => {
+		expect(parseDiagramStructure(null)).toBeNull();
+		expect(parseDiagramStructure(undefined)).toBeNull();
+		expect(parseDiagramStructure({ nodes: "a" })).toBeNull();
+		expect(parseDiagramStructure({ nodes: [], edges: [] })).toBeNull();
+	});
+
+	test("drops malformed edges and groups, and blank labels", () => {
+		expect(
+			parseDiagramStructure({
+				title: "  ",
+				isDirected: false,
+				nodes: ["a", "b"],
+				edges: [{ from: "a", to: "b", label: "" }, { from: "a" }, null],
+				groups: [{ label: null, nodes: ["a"] }, { label: "Empty", nodes: [] }, "x"],
+			}),
+		).toEqual({
+			title: null,
+			isDirected: false,
+			nodes: ["a", "b"],
+			edges: [{ from: "a", to: "b", label: null }],
+			groups: [{ label: null, nodes: ["a"] }],
+		});
 	});
 });

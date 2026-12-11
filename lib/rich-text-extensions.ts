@@ -110,6 +110,31 @@ const QuoteBlock = Node.create({
 });
 
 /**
+ * A diagram, drawn by the api: the content stores only the diagram's `source` (in the language `syntax` names,
+ * currently always `graphviz`), and the api adds `svg`, the drawing as sanitized svg markup, when it reads the content
+ * out - `null` for a source which does not draw. `alt` describes what it shows; `caption` is richtext of the same `{
+ * doc
+ *
+ * > Paragraph }` shape a table's caption is. Every attribute must be declared, or the renderer never sees it.
+ */
+const Diagram = Node.create({
+	name: "diagram",
+	group: "block",
+	atom: true,
+
+	addAttributes() {
+		return {
+			syntax: { default: "graphviz" },
+			source: { default: "" },
+			alt: { default: "" },
+			caption: { default: null },
+			svg: { default: null },
+			structure: { default: null },
+		};
+	},
+});
+
+/**
  * The stock table node, given a `caption` attribute: the cms's editor carries a table's caption as an attribute rather
  * than table content (so a caption editor can offer footnotes and formatting without those becoming part of the table's
  * own row content) - see `rich-text-editor.tsx` in `DARIAH-ERIC/knowledge-base`'s `packages/ui/lib`. The caption is
@@ -162,5 +187,6 @@ export function createRichTextExtensions(): Extensions {
 		ButtonLink,
 		LeadIn,
 		QuoteBlock,
+		Diagram,
 	];
 }
