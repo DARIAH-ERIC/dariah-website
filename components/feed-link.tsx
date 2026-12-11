@@ -28,7 +28,7 @@ export function FeedLink(props: Readonly<{ className?: string; feed: FeedName }>
 			type="application/rss+xml"
 		>
 			<RssIcon aria-hidden={true} className="shrink-0 block-5 inline-5" />
-			{t("Subscribe via RSS")}
+			<span className="[text-box:trim-both_cap_alphabetic]">{t("Subscribe via RSS")}</span>
 		</a>
 	);
 }
