@@ -88,6 +88,69 @@ export function parseQuoteAttribution(attrs: Record<string, unknown> | null | un
 }
 
 /**
+ * What a `diagram` node's drawing shows, as text: the api derives it from the same layout as the drawing
+ * (`readDiagramStructure` in `DARIAH-ERIC/knowledge-base`'s `packages/diagrams`), every label as drawn.
+ */
+export interface DiagramStructure {
+	/** The graph's own label, if any. */
+	title: string | null;
+	/** Whether connections have a direction. */
+	isDirected: boolean;
+	/** Every node, in source order. */
+	nodes: Array<string>;
+	/** Every connection, in source order, with the text drawn on it, if any. */
+	edges: Array<{ from: string; to: string; label: string | null }>;
+	/** The boxes drawn around nodes, each with the nodes inside it. */
+	groups: Array<{ label: string | null; nodes: Array<string> }>;
+}
+
+function isStringArray(value: unknown): value is Array<string> {
+	return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function toLabel(value: unknown): string | null {
+	return typeof value === "string" && value.trim() !== "" ? value : null;
+}
+
+/**
+ * A `diagram` node's `attrs.structure`, or `null` where there is none to show: the source does not draw, the api
+ * predates it, or the drawing has no nodes. Malformed edges and groups are dropped rather than shown half empty.
+ */
+export function parseDiagramStructure(value: unknown): DiagramStructure | null {
+	if (!isRecord(value) || !isStringArray(value.nodes) || value.nodes.length === 0) {
+		return null;
+	}
+
+	const edges = Array.isArray(value.edges)
+		? value.edges.flatMap((edge: unknown) => {
+				if (!isRecord(edge) || typeof edge.from !== "string" || typeof edge.to !== "string") {
+					return [];
+				}
+
+				return [{ from: edge.from, to: edge.to, label: toLabel(edge.label) }];
+			})
+		: [];
+
+	const groups = Array.isArray(value.groups)
+		? value.groups.flatMap((group: unknown) => {
+				if (!isRecord(group) || !isStringArray(group.nodes) || group.nodes.length === 0) {
+					return [];
+				}
+
+				return [{ label: toLabel(group.label), nodes: group.nodes }];
+			})
+		: [];
+
+	return {
+		title: toLabel(value.title),
+		isDirected: value.isDirected !== false,
+		nodes: value.nodes,
+		edges,
+		groups,
+	};
+}
+
+/**
  * Every footnote's note, in reading order - which is the order the markers are numbered in.
  *
  * Accepts arbitrary JSON (one richtext document, or the whole ordered content-block array of an item) and walks every
@@ -158,7 +221,8 @@ export function numberFootnotes<T>(input: T): T {
 
 /**
  * The plain text of a richtext document, with block boundaries collapsed to single spaces - for a place which can only
- * take a string, like an `iframe` title. Returns an empty string for content which carries no text.
+ * take a string, like an `iframe` title. Returns an empty string for content which carries no text. Code blocks are
+ * left out.
  */
 export function toPlainText(input: unknown): string {
 	// oxlint-disable-next-line unicorn/consistent-function-scoping -- Keep the recursive visitor local to its only caller.
@@ -173,6 +237,11 @@ export function toPlainText(input: unknown): string {
 
 		if (node.type === "text") {
 			return typeof node.text === "string" ? node.text : "";
+		}
+
+		/** Code does not read as prose, and in a page's description would be noise. A diagram carries no text content. */
+		if (node.type === "codeBlock") {
+			return " ";
 		}
 
 		/** Every other node ends a run of text - two adjacent paragraphs must not read as one word. */
