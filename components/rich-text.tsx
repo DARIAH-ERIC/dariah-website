@@ -198,14 +198,14 @@ function renderButtonLinkNode(props: Readonly<{ node: { attrs?: Record<string, u
 	return (
 		<a
 			className={cn(
-				"not-prose inline-flex items-center justify-center border-2 border-stroke-accent px-6 py-3 font-heading font-bold focus-visible-outline",
+				"not-prose inline-flex items-center justify-center border-2 border-stroke-accent px-6 py-3 font-heading font-bold focus-visible-outline min-block-15",
 				isPrimary
 					? "bg-background-accent-strong text-text-inverse hover:bg-background-base hover:text-text-accent"
 					: "bg-background-base text-text-accent hover:bg-background-accent-strong hover:text-text-inverse",
 			)}
 			href={href}
 		>
-			{label}
+			<span className="[text-box:trim-both_cap_alphabetic]">{label}</span>
 		</a>
 	);
 }
