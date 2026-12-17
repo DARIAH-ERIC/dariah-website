@@ -9,6 +9,7 @@ import { Main } from "#/app/(app)/(default)/_components/main.tsx";
 import { AnnouncementType } from "#/components/announcement-type.tsx";
 import { ApiImage } from "#/components/api-image.tsx";
 import { Article } from "#/components/article.tsx";
+import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { JsonLd } from "#/components/json-ld.tsx";
 import { PageHeaderSkeleton } from "#/components/page-header.tsx";
 import { SectionErrorBoundary } from "#/components/section-error-boundary.tsx";
@@ -226,7 +227,9 @@ function LatestNewsCard(props: Readonly<LatestNewsCardProps>): ReactNode {
 			className="group relative row-span-3 grid grid-rows-subgrid"
 		>
 			<div className="relative aspect-3/2 overflow-hidden border border-stroke-weak">
-				{item != null ? (
+				{item == null ? (
+					<SkeletonShape className="absolute inset-0 rounded-none" />
+				) : item.image != null ? (
 					<ApiImage
 						alt=""
 						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
@@ -236,7 +239,7 @@ function LatestNewsCard(props: Readonly<LatestNewsCardProps>): ReactNode {
 						sizes="(min-width: 120rem) 23rem, (min-width: 80rem) 22vw, (min-width: 40rem) 45vw, 90vw"
 					/>
 				) : (
-					<SkeletonShape className="absolute inset-0 rounded-none" />
+					<CardImagePlaceholder />
 				)}
 				<p className="absolute inset-s-0 inset-be-0 flex flex-wrap content-center items-baseline gap-x-3 gap-y-1 bg-background-base px-4 py-3 min-block-12">
 					<NewspaperIcon aria-hidden={true} className="shrink-0 self-center text-icon-accent block-4 inline-4" />

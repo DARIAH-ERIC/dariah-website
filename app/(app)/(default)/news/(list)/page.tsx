@@ -5,6 +5,7 @@ import { Fragment, type ReactNode, useId } from "react";
 
 import { ContinueReadingLink, NewsList, NewsListFrame } from "#/app/(app)/(default)/news/_components/news-list.tsx";
 import { ApiImage } from "#/components/api-image.tsx";
+import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { SectionErrorBoundary } from "#/components/section-error-boundary.tsx";
 import type { Announcement } from "#/lib/api/schemas.ts";
 import { getFeaturedNewsItem } from "#/lib/data/news.ts";
@@ -82,15 +83,19 @@ function FeaturedNewsCard(props: Readonly<{ item: Announcement }>): ReactNode {
 			className="group relative grid lg:grid-cols-[43fr_6fr_39fr] lg:grid-rows-[minmax(28.5rem,auto)]"
 		>
 			<div className="relative aspect-2/1 overflow-hidden border border-stroke-weak lg:col-[1/3] lg:row-1 lg:aspect-auto">
-				<ApiImage
-					alt=""
-					className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
-					fetchPriority="high"
-					fill={true}
-					image={item.image}
-					loading="eager"
-					sizes="(min-width: 120rem) 57rem, (min-width: 64rem) 55vw, 90vw"
-				/>
+				{item.image != null ? (
+					<ApiImage
+						alt=""
+						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+						fetchPriority="high"
+						fill={true}
+						image={item.image}
+						loading="eager"
+						sizes="(min-width: 120rem) 57rem, (min-width: 64rem) 55vw, 90vw"
+					/>
+				) : (
+					<CardImagePlaceholder />
+				)}
 			</div>
 			<div className="z-1 flex flex-col gap-y-5 bg-background-base pbs-8 lg:col-[2/4] lg:row-1 lg:my-14 lg:self-center lg:px-7 lg:py-8">
 				<time className="text-caption" dateTime={item.publishedAt}>

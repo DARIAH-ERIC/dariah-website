@@ -24,6 +24,7 @@ import statisticMemberCountriesIcon from "#/assets/images/statistic-member-count
 import statisticNationalPartnersIcon from "#/assets/images/statistic-national-partners-icon.svg";
 import statisticWorkingGroupsIcon from "#/assets/images/statistic-working-groups-icon.svg";
 import { ApiImage } from "#/components/api-image.tsx";
+import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { EventCard } from "#/components/event-card.tsx";
 import { Image } from "#/components/image.tsx";
 import { JsonLd } from "#/components/json-ld.tsx";
@@ -715,19 +716,23 @@ function AnnouncementCard(props: Readonly<AnnouncementCardProps>): ReactNode {
 						isLead && "2xl:block-[max(12.5rem,100cqi*340/736)]",
 					)}
 				>
-					<ApiImage
-						alt=""
-						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
-						/** At most 3:2: `max(10rem, 100cqi * 2/3)` tall, wider only from `sm` to `md`, and for the lead at `2xl`. */
-						coverAspectRatio={3 / 2}
-						fill={true}
-						image={item.image}
-						sizes={
-							isLead
-								? "(min-width: 120rem) 60rem, (min-width: 96rem) 50vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
-								: "(min-width: 120rem) 30rem, (min-width: 96rem) 25vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
-						}
-					/>
+					{item.image != null ? (
+						<ApiImage
+							alt=""
+							className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+							/** At most 3:2: `max(10rem, 100cqi * 2/3)` tall, wider only from `sm` to `md`, and for the lead at `2xl`. */
+							coverAspectRatio={3 / 2}
+							fill={true}
+							image={item.image}
+							sizes={
+								isLead
+									? "(min-width: 120rem) 60rem, (min-width: 96rem) 50vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
+									: "(min-width: 120rem) 30rem, (min-width: 96rem) 25vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
+							}
+						/>
+					) : (
+						<CardImagePlaceholder />
+					)}
 					<div
 						className={cn(
 							"absolute inset-s-0 inset-be-0 flex flex-wrap content-center items-baseline gap-x-3 gap-y-1 bg-background-base px-4 py-3 min-block-15",
