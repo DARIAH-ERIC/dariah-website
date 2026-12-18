@@ -9,8 +9,8 @@ import { Main } from "#/app/(app)/(default)/_components/main.tsx";
 import { AnnouncementType } from "#/components/announcement-type.tsx";
 import { ApiImage } from "#/components/api-image.tsx";
 import { Article } from "#/components/article.tsx";
-import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { JsonLd } from "#/components/json-ld.tsx";
+import { OpportunityImagePlaceholder } from "#/components/opportunity-image-placeholder.tsx";
 import { PageHeaderSkeleton } from "#/components/page-header.tsx";
 import { SectionErrorBoundary } from "#/components/section-error-boundary.tsx";
 import { Skeleton, SkeletonShape, SkeletonText } from "#/components/ui/skeleton.tsx";
@@ -239,7 +239,10 @@ function LatestNewsCard(props: Readonly<LatestNewsCardProps>): ReactNode {
 						sizes="(min-width: 120rem) 23rem, (min-width: 80rem) 22vw, (min-width: 40rem) 45vw, 90vw"
 					/>
 				) : (
-					<CardImagePlaceholder />
+					<OpportunityImagePlaceholder
+						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+						sizes="(min-width: 120rem) 23rem, (min-width: 80rem) 22vw, (min-width: 40rem) 45vw, 90vw"
+					/>
 				)}
 				<p className="absolute inset-s-0 inset-be-0 flex flex-wrap content-center items-baseline gap-x-3 gap-y-1 bg-background-base px-4 py-3 min-block-12">
 					<NewspaperIcon aria-hidden={true} className="shrink-0 self-center text-icon-accent block-4 inline-4" />

@@ -5,7 +5,7 @@ import { Fragment, type ReactNode, useId } from "react";
 
 import { ContinueReadingLink, NewsList, NewsListFrame } from "#/app/(app)/(default)/news/_components/news-list.tsx";
 import { ApiImage } from "#/components/api-image.tsx";
-import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
+import { OpportunityImagePlaceholder } from "#/components/opportunity-image-placeholder.tsx";
 import { SectionErrorBoundary } from "#/components/section-error-boundary.tsx";
 import type { Announcement } from "#/lib/api/schemas.ts";
 import { getFeaturedNewsItem } from "#/lib/data/news.ts";
@@ -94,7 +94,12 @@ function FeaturedNewsCard(props: Readonly<{ item: Announcement }>): ReactNode {
 						sizes="(min-width: 120rem) 57rem, (min-width: 64rem) 55vw, 90vw"
 					/>
 				) : (
-					<CardImagePlaceholder />
+					<OpportunityImagePlaceholder
+						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+						fetchPriority="high"
+						loading="eager"
+						sizes="(min-width: 120rem) 57rem, (min-width: 64rem) 55vw, 90vw"
+					/>
 				)}
 			</div>
 			<div className="z-1 flex flex-col gap-y-5 bg-background-base pbs-8 lg:col-[2/4] lg:row-1 lg:my-14 lg:self-center lg:px-7 lg:py-8">

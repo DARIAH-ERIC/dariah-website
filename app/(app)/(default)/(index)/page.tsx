@@ -24,10 +24,10 @@ import statisticMemberCountriesIcon from "#/assets/images/statistic-member-count
 import statisticNationalPartnersIcon from "#/assets/images/statistic-national-partners-icon.svg";
 import statisticWorkingGroupsIcon from "#/assets/images/statistic-working-groups-icon.svg";
 import { ApiImage } from "#/components/api-image.tsx";
-import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { EventCard } from "#/components/event-card.tsx";
 import { Image } from "#/components/image.tsx";
 import { JsonLd } from "#/components/json-ld.tsx";
+import { OpportunityImagePlaceholder } from "#/components/opportunity-image-placeholder.tsx";
 import { SectionErrorBoundary } from "#/components/section-error-boundary.tsx";
 import { Skeleton, SkeletonShape, SkeletonText } from "#/components/ui/skeleton.tsx";
 import type { Announcement } from "#/lib/api/schemas.ts";
@@ -731,7 +731,14 @@ function AnnouncementCard(props: Readonly<AnnouncementCardProps>): ReactNode {
 							}
 						/>
 					) : (
-						<CardImagePlaceholder />
+						<OpportunityImagePlaceholder
+							className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+							sizes={
+								isLead
+									? "(min-width: 120rem) 60rem, (min-width: 96rem) 50vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
+									: "(min-width: 120rem) 30rem, (min-width: 96rem) 25vw, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, calc(100vw - 4rem)"
+							}
+						/>
 					)}
 					<div
 						className={cn(
