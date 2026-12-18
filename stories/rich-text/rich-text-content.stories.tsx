@@ -79,7 +79,7 @@ export const CodeBlocks: Story = {
 		},
 	},
 	play: async ({ canvas }) => {
-		const blocks = canvas.getAllByRole("code").map((code) => code.closest("pre"));
+		const blocks = (await canvas.findAllByRole("code")).map((code) => code.closest("pre"));
 		await expect(blocks).toHaveLength(3);
 		await expect(blocks[0]).toHaveAttribute("data-language", "sparql");
 		await expect(blocks[0]).toHaveTextContent("SELECT ?resource ?title");
@@ -101,7 +101,7 @@ export const PlainTextCodeBlocks: Story = {
 		},
 	},
 	play: async ({ canvas }) => {
-		const xquery = canvas.getByText("for $title in //tei:title").closest("code");
+		const xquery = (await canvas.findByText("for $title in //tei:title")).closest("code");
 		await expect(xquery?.closest("pre")).toHaveAttribute("data-language", "xquery");
 		await expect(xquery?.textContent).toBe("for $title in //tei:title\nreturn string($title)");
 		/** One uncoloured run per line. */
