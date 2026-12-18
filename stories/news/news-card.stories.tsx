@@ -38,10 +38,10 @@ export const OpportunityWithoutImage: Story = {
 		).toBeVisible();
 		await expect(canvas.getByText("Opportunity")).toBeVisible();
 
-		/** The placeholder's logo is decorative, so it has no role to query by. */
-		const logo = canvasElement.querySelector("img[alt='']");
-		await expect(logo).not.toBeNull();
-		await expect(logo).toBeVisible();
+		/** The placeholder banner is decorative, so it has no role to query by. */
+		const banner = canvasElement.querySelector("img[alt='']");
+		await expect(banner).not.toBeNull();
+		await expect(banner).toBeVisible();
 	},
 };
 

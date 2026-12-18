@@ -6,8 +6,8 @@ import { Fragment, type ReactNode, useId } from "react";
 import { Pagination } from "#/app/(app)/(default)/_components/pagination.tsx";
 import { AnnouncementType } from "#/components/announcement-type.tsx";
 import { ApiImage } from "#/components/api-image.tsx";
-import { CardImagePlaceholder } from "#/components/card-image-placeholder.tsx";
 import { FeedLink } from "#/components/feed-link.tsx";
+import { OpportunityImagePlaceholder } from "#/components/opportunity-image-placeholder.tsx";
 import { SubscribeSection } from "#/components/subscribe-section.tsx";
 import { Skeleton, SkeletonShape, SkeletonText } from "#/components/ui/skeleton.tsx";
 import type { Announcement } from "#/lib/api/schemas.ts";
@@ -106,8 +106,8 @@ export function NewsListSkeleton(): ReactNode {
  * three fifths, so a long title is not squeezed into a narrow column. The summary is clamped, so cards in a row stay
  * close in height; the title is never cut.
  *
- * An announcement without an image - an opportunity need not have one - shows the DARIAH logo in the image's place, as
- * other cards do.
+ * An announcement without an image - an opportunity need not have one - shows a "Hiring" illustration in the image's
+ * place.
  *
  * Without an item, the card is its own loading skeleton: the same boxes, with the "Continue reading" link's text, which
  * does not depend on the item, and placeholders for the image, the type, the date, the title and the summary. The
@@ -145,7 +145,12 @@ export function NewsCard(props: Readonly<{ item: Announcement | null; isLead: bo
 						sizes="(min-width: 120rem) 23rem, (min-width: 96rem) 20vw, (min-width: 80rem) 17vw, (min-width: 40rem) 45vw, 90vw"
 					/>
 				) : (
-					<CardImagePlaceholder />
+					<OpportunityImagePlaceholder
+						className="object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+						fetchPriority={isLead ? "high" : undefined}
+						loading={isLead ? "eager" : undefined}
+						sizes="(min-width: 120rem) 23rem, (min-width: 96rem) 20vw, (min-width: 80rem) 17vw, (min-width: 40rem) 45vw, 90vw"
+					/>
 				)}
 			</div>
 			<div className="flex flex-col">
