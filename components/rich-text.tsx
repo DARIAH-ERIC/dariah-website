@@ -7,7 +7,7 @@ import { Fragment, type ReactNode, useId } from "react";
 import quoteMark from "#/assets/images/quote-mark.svg";
 import { ApiImage } from "#/components/api-image.tsx";
 import { Image } from "#/components/image.tsx";
-import { highlightCode } from "#/lib/code-highlighting.ts";
+import { getHighlightedCode } from "#/lib/cached-code-highlighting.ts";
 import { unsafeHref } from "#/lib/navigation/href.ts";
 import { Link } from "#/lib/navigation/link.tsx";
 import { createRichTextExtensions } from "#/lib/rich-text-extensions.ts";
@@ -413,16 +413,15 @@ function QuoteBlockNode(
  * light text, which the theme's inline colours override; a hairline sets the white panel off from the page. Set in the
  * site's code font, which the browser's monospace default for `pre` would not be.
  */
-function renderCodeBlockNode(
-	props: Readonly<{ node: { attrs?: Record<string, unknown> | null; textContent: string } }>,
-): ReactNode {
-	const language = props.node.attrs?.language;
-	const highlighted = highlightCode(props.node.textContent, language);
+async function CodeBlock(props: Readonly<{ code: string; language: string | null }>): Promise<ReactNode> {
+	const { code, language } = props;
+
+	const highlighted = await getHighlightedCode(code, language);
 
 	return (
 		<pre
 			className="border border-stroke-weak font-code"
-			data-language={typeof language === "string" ? language : undefined}
+			data-language={language ?? undefined}
 			style={{ backgroundColor: highlighted.backgroundColor, color: highlighted.color }}
 		>
 			<code>
@@ -449,6 +448,14 @@ function renderCodeBlockNode(
 			</code>
 		</pre>
 	);
+}
+
+function renderCodeBlockNode(
+	props: Readonly<{ node: { attrs?: Record<string, unknown> | null; textContent: string } }>,
+): ReactNode {
+	const language = props.node.attrs?.language;
+
+	return <CodeBlock code={props.node.textContent} language={typeof language === "string" ? language : null} />;
 }
 
 /**

@@ -6,6 +6,10 @@ const config: StorybookConfig = {
 		disableTelemetry: true,
 		disableWhatsNewNotifications: true,
 	},
+	/** Renders async server components, e.g. the code blocks in `components/rich-text.tsx`. */
+	features: {
+		experimentalRSC: true,
+	},
 	framework: "@storybook/nextjs-vite",
 	staticDirs: ["../public"],
 	stories: ["../stories/**/*.stories.tsx"],

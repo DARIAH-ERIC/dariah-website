@@ -55,8 +55,8 @@ const theme = "github-light";
 let highlighter: HighlighterCore | null = null;
 
 /**
- * Synchronous, with the javascript regex engine and statically imported grammars, so `components/rich-text.tsx` can
- * highlight from the static renderer's synchronous node mappings - and the same code runs in storybook and unit tests.
+ * Synchronous, with the javascript regex engine and statically imported grammars, so the same code runs in storybook
+ * and unit tests. Pages go through `lib/cached-code-highlighting.ts`, which makes it safe to prerender.
  *
  * Created on first use, and each grammar loaded the first time a block needs it, not up front: loading a grammar and
  * compiling its patterns on first use costs from a few to over a hundred milliseconds, all fifteen together seconds,
