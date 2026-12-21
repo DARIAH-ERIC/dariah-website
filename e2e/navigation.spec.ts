@@ -5,7 +5,7 @@ import { expect, test } from "#/e2e/lib/test.ts";
 /**
  * The primary navigation follows the aria practices guide's disclosure navigation menu pattern.
  *
- * @see https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+ * @see {@link https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/}
  */
 
 function getNavigation(page: Page): Locator {

@@ -44,7 +44,7 @@ interface MobileNavigationMenuProps {
  * Neither roving focus nor `Escape` per section, as in the desktop bar: `Tab` is enough inside a dialog, and `Escape`
  * closes the dialog as a whole.
  *
- * @see https://caniuse.com/mdn-html_elements_details_name
+ * @see {@link https://caniuse.com/mdn-html_elements_details_name}
  */
 function MobileNavigationMenu(props: Readonly<MobileNavigationMenuProps>): ReactNode {
 	const { items, onNavigate } = props;
