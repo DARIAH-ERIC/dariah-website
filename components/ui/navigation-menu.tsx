@@ -39,7 +39,7 @@ import { NavigationLink, type NavigationLinkProps } from "#/lib/navigation/navig
  * This is the desktop bar, where a disclosed list drops down over the page. Small screens get their own accordion
  * inside a dialog instead (see `MobileNavigation`), which shares none of the dropdown's positioning or dismissal.
  *
- * @see https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+ * @see {@link https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/}
  */
 
 const triggerAttribute = "data-navigation-menu-trigger";

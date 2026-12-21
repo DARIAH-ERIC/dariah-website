@@ -11,7 +11,7 @@ import { useEffect } from "react";
  * do. The page is reloaded instead. `persisted` is only set when coming back from another document, never on the
  * router's own back/forward navigation.
  *
- * @see https://github.com/adobe/react-spectrum/issues/10459
+ * @see {@link https://github.com/adobe/react-spectrum/issues/10459}
  */
 export function ReloadOnBfcacheRestore(): null {
 	useEffect(() => {

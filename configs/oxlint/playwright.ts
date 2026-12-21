@@ -4,7 +4,7 @@ const config = defineConfig({
 	overrides: [
 		{
 			files: ["e2e/**/*.ts"],
-			/** @see https://github.com/oxc-project/oxc/issues/10394 */
+			/** @see {@link https://github.com/oxc-project/oxc/issues/10394} */
 			jsPlugins: [{ name: "playwright", specifier: "eslint-plugin-playwright" }],
 			/** `env` is not inherited through `extends`, but it is a valid - and here correctly scoped - override key. */
 			env: {

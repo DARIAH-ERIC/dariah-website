@@ -6,8 +6,16 @@ const config: StorybookConfig = {
 		disableTelemetry: true,
 		disableWhatsNewNotifications: true,
 	},
-	/** Renders async server components, e.g. the code blocks in `components/rich-text.tsx`. */
 	features: {
+		/**
+		 * The docgen server reads component types through typescript 7's sync api, which takes the file descriptor of a
+		 * child process pipe from node's internal `stdout._handle` - which bun does not have, so under bun it fails and
+		 * leaves stories without docgen. Until bun has it, docgen runs in the builder instead, with `react-docgen`.
+		 *
+		 * @see {@link https://github.com/oven-sh/bun/issues/39747}
+		 */
+		docgenServer: false,
+		/** Renders async server components, e.g. the code blocks in `components/rich-text.tsx`. */
 		experimentalRSC: true,
 	},
 	framework: "@storybook/nextjs-vite",

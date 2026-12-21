@@ -55,7 +55,7 @@ function mirrorInertToAriaHidden(): void {
  * The proxy turns off the server's incremental cache, so `instant()` tests need a server without it - see
  * `tasks/05-e2e-known-issues.md`.
  *
- * @see https://github.com/microsoft/playwright/issues/36938
+ * @see {@link https://github.com/microsoft/playwright/issues/36938}
  */
 export const test = base.extend({
 	async context({ context }, use) {
