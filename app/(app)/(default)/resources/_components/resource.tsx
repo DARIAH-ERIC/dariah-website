@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 
 import { unsafeHref } from "#/lib/navigation/href.ts";
 import { Link } from "#/lib/navigation/link.tsx";
-import type { ResourceDocument, ResourceType } from "#/lib/search/index.ts";
+import type { ResourceDocument } from "#/lib/search/collections/resources.ts";
+import type { ResourceType } from "#/lib/search/document-types.ts";
 
 /**
  * Sets `--resource-color`, which a resource's type badge (and a result card's stripe) is drawn in, and

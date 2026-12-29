@@ -2,7 +2,7 @@ import * as v from "valibot";
 
 import { defineSearchParams } from "#/lib/navigation/search-params.ts";
 import { toArray } from "#/lib/navigation/to-array.ts";
-import { resourceTypes } from "#/lib/search/collections/resources.ts";
+import { resourceTypes } from "#/lib/search/document-types.ts";
 
 /** A facet selection: one occurrence arrives as a string, repeated ones as an array. */
 const SlugsSchema = v.optional(

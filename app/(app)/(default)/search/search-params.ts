@@ -1,9 +1,7 @@
 import * as v from "valibot";
 
 import { defineSearchParams } from "#/lib/navigation/search-params.ts";
-import { websiteEntityTypes, websiteResourceTypes } from "#/lib/search/collections/website.ts";
-
-export const searchTypes = [...websiteEntityTypes, ...websiteResourceTypes] as const;
+import { websiteDocumentTypes } from "#/lib/search/document-types.ts";
 
 /**
  * `q` is the free-text query, `type` narrows results to one document type; a missing `type` searches all of them. The
@@ -18,7 +16,7 @@ export const searchParams = defineSearchParams(
 					v.literal(""),
 					v.transform(() => undefined),
 				),
-				v.picklist(searchTypes),
+				v.picklist(websiteDocumentTypes),
 			]),
 		),
 		page: v.optional(v.pipe(v.string(), v.regex(/^\d+$/), v.toNumber(), v.safeInteger(), v.minValue(1)), "1"),

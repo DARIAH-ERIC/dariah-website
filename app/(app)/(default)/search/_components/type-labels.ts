@@ -1,6 +1,6 @@
 import { useExtracted as useTranslations } from "next-intl";
 
-import type { WebsiteDocumentType } from "#/lib/search/index.ts";
+import type { WebsiteDocumentType } from "#/lib/search/document-types.ts";
 
 /** Shared by the search page and the analytics page, which reports the categories searched. */
 export function useWebsiteTypeLabels(): Record<WebsiteDocumentType, string> {

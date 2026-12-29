@@ -8,7 +8,7 @@ import { Skeleton, SkeletonShape, SkeletonText } from "#/components/ui/skeleton.
 import { getLatestResources } from "#/lib/data/search.ts";
 import { unsafeHref } from "#/lib/navigation/href.ts";
 import { Link } from "#/lib/navigation/link.tsx";
-import type { ResourceDocument, ResourceSource } from "#/lib/search/index.ts";
+import type { ResourceDocument, ResourceSource } from "#/lib/search/collections/resources.ts";
 
 interface LatestResourcesProps {
 	source: ResourceSource;
@@ -66,24 +66,24 @@ function LatestResourcesLoading(): ReactNode {
 async function LatestResourcesList(props: Readonly<Pick<LatestResourcesProps, "source">>): Promise<ReactNode> {
 	const { source } = props;
 
-	const items = await getLatestResources(source);
+	const documents = await getLatestResources(source);
 
-	return <LatestResourcesItems items={items} />;
+	return <LatestResourcesItems documents={documents} />;
 }
 
 /** The cards share the section's columns, through a subgrid, so the link below lines up with the last of them. */
-function LatestResourcesItems(props: Readonly<{ items: Awaited<ReturnType<typeof getLatestResources>> }>): ReactNode {
-	const { items } = props;
+function LatestResourcesItems(props: Readonly<{ documents: ReadonlyArray<ResourceDocument> }>): ReactNode {
+	const { documents } = props;
 
 	const t = useTranslations();
 
-	if (items.length === 0) {
+	if (documents.length === 0) {
 		return <p className="col-span-full">{t("No results found.")}</p>;
 	}
 
 	return (
 		<ul className="col-span-full grid grid-cols-subgrid gap-y-8" role="list">
-			{items.map(({ document }) => (
+			{documents.map((document) => (
 				<li key={document.id} className="flex shadow-card">
 					<LatestResourceCard document={document} />
 				</li>

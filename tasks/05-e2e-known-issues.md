@@ -68,11 +68,10 @@ typing or choosing a filter for the same reason. The `instant()` tests are meant
   functions run on every request, so there is nothing to expire. Skipped otherwise.
 - `e2e/errors.spec.ts` causes an error by failing the api request for the search page's content with `next.onFetch`.
   In a production build that content is cached, so there is no request to fail, and the tests skip. The search index
-  would be a better target (search results are never cached), but the typesense client does not use `fetch`, and the
-  test proxy only intercepts `fetch` and http `GET`s.
+  would be a better target: search results are never cached, and `@acdh-oeaw/typesense-lib` uses `fetch`, which the test
+  proxy intercepts.
 
-So neither mode runs the whole suite. A failure that does not depend on caching would fix the error tests, e.g. an
-uncached api request, or a test-only switch.
+So neither mode runs the whole suite. Failing the search request instead would fix the error tests.
 
 ### 8. Tests depend on the live api's content
 

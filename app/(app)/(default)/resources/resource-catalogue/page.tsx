@@ -1,3 +1,4 @@
+import type { FacetCount } from "@acdh-oeaw/typesense-lib";
 import cn from "clsx/lite";
 import { SearchIcon } from "lucide-react";
 import type { Metadata } from "next";
@@ -33,7 +34,9 @@ import { searchResources } from "#/lib/data/search.ts";
 import { getWorkingGroups } from "#/lib/data/working-groups.ts";
 import { createMetadata } from "#/lib/metadata.ts";
 import { href } from "#/lib/navigation/href.ts";
-import type { ResourceDocument, ResourceSearchResult, ResourceType, SearchFacet } from "#/lib/search/index.ts";
+import type { ResourceDocument } from "#/lib/search/collections/resources.ts";
+import type { ResourceType } from "#/lib/search/document-types.ts";
+import type { ResourcesSearchResult } from "#/lib/search/queries.ts";
 
 interface ResourceCataloguePageProps extends PageProps<"/resources/resource-catalogue"> {}
 
@@ -173,7 +176,7 @@ async function ResourcesResults(props: Pick<ResourceCataloguePageProps, "searchP
 				query={q}
 				result={result}
 			/>
-			{result.pagination.totalPages > 1 ? (
+			{result.totalPages > 1 ? (
 				<Pagination
 					className="mbs-24"
 					hrefFor={(page) =>
@@ -189,12 +192,12 @@ async function ResourcesResults(props: Pick<ResourceCataloguePageProps, "searchP
 						})
 					}
 					page={page}
-					pages={result.pagination.totalPages}
+					pages={result.totalPages}
 				/>
 			) : null}
 			{/* Facet values are only checked to be slugs, so unknown ones are left out. */}
 			<SearchTracker
-				count={result.pagination.total}
+				count={result.total}
 				filters={{
 					type: types,
 					consortium: nationalConsortia.filter((slug) => consortiumLabels.has(slug)),
@@ -224,7 +227,7 @@ function ResourcesForm(
 		consortiumLabels: ReadonlyMap<string, string>;
 		nationalConsortia: ReadonlyArray<string>;
 		query: string;
-		result: ResourceSearchResult;
+		result: ResourcesSearchResult;
 		types: ReadonlyArray<ResourceType>;
 		workingGroupLabels: ReadonlyMap<string, string>;
 		workingGroups: ReadonlyArray<string>;
@@ -237,15 +240,13 @@ function ResourcesForm(
 	const id = useId();
 	const typeLabels = useResourceTypeLabels();
 
-	const typeValues = getFacetValues(result.facets.type, types, (value) => typeLabels[value as ResourceType]);
+	const typeValues = getFacetValues(result.facets.type, (value) => typeLabels[value]);
 	const consortiumValues = getFacetValues(
 		result.facets.national_consortia,
-		nationalConsortia,
 		(value) => consortiumLabels.get(value) ?? value,
 	);
 	const workingGroupValues = getFacetValues(
 		result.facets.working_groups,
-		workingGroups,
 		(value) => workingGroupLabels.get(value) ?? value,
 	);
 
@@ -283,7 +284,7 @@ function ResourcesForm(
 				className="lg:col-start-1 lg:row-span-2 lg:row-start-1"
 				hasValues={typeValues.length > 0 || consortiumValues.length > 0 || workingGroupValues.length > 0}
 				resultsId={resultsId}
-				total={result.pagination.total}
+				total={result.total}
 			>
 				<FacetCheckboxGroup
 					defaultOpen={true}
@@ -310,23 +311,13 @@ function ResourcesForm(
 	);
 }
 
-/** A selected value without matches is missing from the facet counts; keep it so it can be unchecked. */
-function getFacetValues(
-	facet: SearchFacet | undefined,
-	selected: ReadonlyArray<string>,
-	getLabel: (value: string) => string,
+function getFacetValues<TValue extends string>(
+	facet: ReadonlyArray<FacetCount<TValue>>,
+	getLabel: (value: TValue) => string,
 ): Array<FacetCheckboxGroupValue> {
-	const values =
-		facet?.values.map(({ value, count }) => {
-			return { value, label: getLabel(value), count };
-		}) ?? [];
-	for (const value of selected) {
-		if (!values.some((item) => item.value === value)) {
-			values.push({ value, label: getLabel(value), count: 0 });
-		}
-	}
-
-	return values;
+	return facet.map(({ value, count }) => {
+		return { value, label: getLabel(value), count };
+	});
 }
 
 /**
@@ -334,7 +325,7 @@ function getFacetValues(
  * to clear the filters, if any are set, which keeps the query.
  */
 function ResourcesList(
-	props: Readonly<{ isFiltered: boolean; query: string; result: ResourceSearchResult }>,
+	props: Readonly<{ isFiltered: boolean; query: string; result: ResourcesSearchResult }>,
 ): ReactNode {
 	const { isFiltered, query, result } = props;
 
@@ -342,11 +333,11 @@ function ResourcesList(
 
 	const heading = (
 		<h2 className="font-body text-body font-medium focus:outline-none" id={resultsId} tabIndex={-1}>
-			{t("{total, plural, one {# result} other {# results}}", { total: result.pagination.total })}
+			{t("{total, plural, one {# result} other {# results}}", { total: result.total })}
 		</h2>
 	);
 
-	if (result.items.length === 0) {
+	if (result.documents.length === 0) {
 		return (
 			<div className="flex flex-col gap-y-8">
 				{heading}
@@ -383,7 +374,7 @@ function ResourcesList(
 		<div className="flex flex-col gap-y-8">
 			{heading}
 			<ul className="flex flex-col gap-y-6" role="list">
-				{result.items.map(({ document }) => (
+				{result.documents.map((document) => (
 					<li key={document.id}>
 						<ResourceCard document={document} />
 					</li>

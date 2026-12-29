@@ -1,143 +1,67 @@
-import {
-	type CollectionDocument,
-	type CollectionFacetableFieldName,
-	type CollectionFilterableFieldName,
-	type CollectionSearchableFieldName,
-	type CollectionSortableFieldName,
-	defineCollection,
-} from "#/lib/search/schema.ts";
-import type { SearchCollectionParams, SearchFacetValuesParams, SearchItem, SearchResult } from "#/lib/search/search.ts";
+import { type DocumentOf, defineCollection } from "@acdh-oeaw/typesense-lib";
+import * as v from "valibot";
 
+import { resourceTypes } from "#/lib/search/document-types.ts";
+
+export type ResourceSource =
+	| "dariah-campus"
+	| "episciences"
+	| "hal"
+	| "open-aire"
+	| "ssh-open-marketplace"
+	| "zenodo"
+	| "zotero";
+
+/**
+ * The resource catalogue, which the knowledge base indexes - see its `search` and `search-resources` packages. Only the
+ * scripts in `#/scripts/search` create it, for local development and e2e tests.
+ *
+ * Typesense drops `null` values of indexed fields, so fields which are `null` for some types of resource are missing
+ * from search results, and need `v.nullish()`.
+ */
 export const resourcesCollection = defineCollection({
-	fields: [
-		{ name: "id", type: "string", index: false },
-		{ name: "source", type: "string", index: true, facet: true },
-		{ name: "source_id", type: "string", index: false },
-		// Whatever date the ingest source provides - see the knowledge base's `search-resources` package: the publication
-		// date for dariah-campus and episciences, a modification date for all other sources. Missing for some items.
-		{ name: "source_updated_at", type: "int64", index: true, optional: true, sort: true },
-		{ name: "national_consortia", type: "string", array: true, index: true, facet: true, optional: true },
-		{ name: "working_groups", type: "string", array: true, index: true, facet: true, optional: true },
-		{ name: "institutions", type: "string", array: true, index: true, facet: true, optional: true },
-		{ name: "upstream_sources", type: "string", array: true, index: true, facet: true, optional: true },
-		{ name: "imported_at", type: "int64", index: false },
-		{ name: "type", type: "string", index: true, facet: true },
-		{ name: "label", type: "string", index: true, sort: true },
-		{ name: "description", type: "string", index: true },
-		{ name: "keywords", type: "string", array: true, index: true, facet: true },
-		{ name: "kind", type: "string", index: false, optional: true },
-		{ name: "source_url", type: "string", index: false, optional: true },
-		{ name: "links", type: "string", array: true, index: false },
-		{ name: "authors", type: "string", array: true, index: false, optional: true },
-		{ name: "year", type: "int32", index: true, facet: true, optional: true },
-		{ name: "pid", type: "string", index: false, optional: true },
-	] as const,
+	name: "dariah-resources",
+	documentSchema: v.object({
+		id: v.string(),
+		/** A `ResourceSource`, but not checked, so resources from a source added to the knowledge base are not left out. */
+		source: v.string(),
+		source_id: v.string(),
+		/**
+		 * Whatever date the ingest source provides - see the knowledge base's `search-resources` package: the publication
+		 * date for dariah-campus and episciences, a modification date for all other sources. Missing for some items.
+		 */
+		source_updated_at: v.nullish(v.pipe(v.number(), v.integer())),
+		imported_at: v.number(),
+		type: v.picklist(resourceTypes),
+		label: v.string(),
+		description: v.string(),
+		keywords: v.array(v.string()),
+		/** For services, "core" or "community". For publications, whatever the ingest source calls it. */
+		kind: v.nullish(v.string()),
+		/** Link to the resource's details page on the ingest source (e.g. its sshoc or zenodo page). */
+		source_url: v.nullish(v.string()),
+		links: v.array(v.string()),
+		national_consortia: v.nullish(v.array(v.string())),
+		working_groups: v.nullish(v.array(v.string())),
+		institutions: v.nullish(v.array(v.string())),
+		upstream_sources: v.nullish(v.array(v.string())),
+		authors: v.nullish(v.array(v.string())),
+		year: v.nullish(v.pipe(v.number(), v.integer())),
+		pid: v.nullish(v.string()),
+	}),
+	fields: {
+		source: { facet: true },
+		source_updated_at: {},
+		type: { facet: true },
+		label: { sort: true },
+		description: {},
+		keywords: { facet: true },
+		national_consortia: { facet: true },
+		working_groups: { facet: true },
+		institutions: { facet: true },
+		upstream_sources: { facet: true },
+		year: { type: "int32", facet: true },
+	},
 });
 
-export const resourceSources = [
-	"dariah-campus",
-	"episciences",
-	"hal",
-	"open-aire",
-	"ssh-open-marketplace",
-	"zenodo",
-	"zotero",
-] as const;
-export type ResourceSource = (typeof resourceSources)[number];
-
-export const resourceTypes = ["publication", "service", "software", "training-material", "workflow"] as const;
-export type ResourceType = (typeof resourceTypes)[number];
-
-export const resourceServiceKinds = ["community", "core"] as const;
-export type ResourceServiceKind = (typeof resourceServiceKinds)[number];
-
-interface ResourceDocumentBase extends CollectionDocument<typeof resourcesCollection> {
-	type: ResourceType;
-	source: ResourceSource;
-	/** Link to the resource's details page on the ingest source (e.g. its sshoc or zenodo page). */
-	source_url: string | null;
-}
-
-export interface PublicationResourceDocument extends ResourceDocumentBase {
-	type: "publication";
-	kind: string | null;
-	source: "episciences" | "hal" | "open-aire" | "zenodo" | "zotero";
-	national_consortia: Array<string>;
-	working_groups: Array<string>;
-	institutions: Array<string>;
-	upstream_sources: Array<string> | null;
-	authors: Array<string>;
-	year: number | null;
-	pid: string | null;
-}
-
-export interface ServiceResourceDocument extends ResourceDocumentBase {
-	type: "service";
-	kind: ResourceServiceKind;
-	source: "ssh-open-marketplace";
-	national_consortia: Array<string>;
-	working_groups: Array<string>;
-	institutions: Array<string>;
-	upstream_sources: null;
-	authors: null;
-	year: null;
-	pid: null;
-}
-
-export interface SoftwareResourceDocument extends ResourceDocumentBase {
-	type: "software";
-	kind: null;
-	source: "ssh-open-marketplace";
-	national_consortia: Array<string>;
-	working_groups: Array<string>;
-	institutions: Array<string>;
-	upstream_sources: null;
-	authors: null;
-	year: null;
-	pid: null;
-}
-
-export interface TrainingMaterialResourceDocument extends ResourceDocumentBase {
-	type: "training-material";
-	kind: null;
-	source: "dariah-campus" | "ssh-open-marketplace";
-	national_consortia: Array<string>;
-	working_groups: Array<string>;
-	institutions: Array<string>;
-	upstream_sources: Array<string>;
-	authors: Array<string> | null;
-	year: number | null;
-	pid: string | null;
-}
-
-export interface WorkflowResourceDocument extends ResourceDocumentBase {
-	type: "workflow";
-	kind: null;
-	source: "ssh-open-marketplace";
-	national_consortia: Array<string>;
-	working_groups: Array<string>;
-	institutions: Array<string>;
-	upstream_sources: null;
-	authors: null;
-	year: null;
-	pid: null;
-}
-
-export type ResourceDocument =
-	| PublicationResourceDocument
-	| ServiceResourceDocument
-	| SoftwareResourceDocument
-	| TrainingMaterialResourceDocument
-	| WorkflowResourceDocument;
-
-export type ResourcesCollection = typeof resourcesCollection;
-
-export type ResourceSearchField = CollectionSearchableFieldName<ResourcesCollection>;
-export type ResourceFilterField = CollectionFilterableFieldName<ResourcesCollection>;
-export type ResourceSortField = CollectionSortableFieldName<ResourcesCollection>;
-export type ResourceFacetField = CollectionFacetableFieldName<ResourcesCollection>;
-
-export type SearchResourcesParams = SearchCollectionParams<ResourcesCollection>;
-export type SearchResourcesFacetValuesParams = SearchFacetValuesParams<ResourcesCollection>;
-export type ResourceItem = SearchItem<ResourceDocument>;
-export type ResourceSearchResult = SearchResult<ResourceDocument, ResourceFacetField>;
+export type ResourceDocument = DocumentOf<typeof resourcesCollection>;
