@@ -43,6 +43,7 @@
 	},
 	"dependencies": {
 		"@acdh-oeaw/lib": "^1.0.7",
+		"@acdh-oeaw/typesense-lib": "^0.2.0",
 		"@internationalized/date": "^3.12.4",
 		"@sindresorhus/slugify": "^4.0.1",
 		"@tiptap/core": "^3.35.3",
@@ -65,7 +66,6 @@
 		"server-only": "^0.0.1",
 		"sharp": "^0.35.6",
 		"shiki": "^4.6.1",
-		"typesense": "^3.3.0",
 		"valibot": "^1.6.0",
 		"xast-util-feed": "^2.0.0",
 		"xast-util-to-xml": "^4.0.0"

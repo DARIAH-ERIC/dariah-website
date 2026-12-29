@@ -1,25 +1,14 @@
 import { log } from "@acdh-oeaw/lib";
+import { createTypesenseAdminClient } from "@acdh-oeaw/typesense-lib";
 
-import { createSearchAdminService } from "#/lib/search/admin.ts";
-import { env } from "#/scripts/search/env.ts";
-
-const admin = createSearchAdminService({
-	apiKey: env.TYPESENSE_ADMIN_API_KEY,
-	nodes: [
-		{
-			host: env.NEXT_PUBLIC_TYPESENSE_HOST,
-			port: env.NEXT_PUBLIC_TYPESENSE_PORT,
-			protocol: env.NEXT_PUBLIC_TYPESENSE_PROTOCOL,
-		},
-	],
-	collections: {
-		resources: env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_RESOURCES,
-		website: env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_WEBSITE,
-	},
-});
+import { clientOptions, resources, website } from "#/scripts/search/collections.ts";
 
 async function main() {
-	const key = (await admin.apiKeys.create()).unwrap();
+	const { value: key } = await createTypesenseAdminClient(clientOptions).keys.create({
+		description: "Search API key",
+		actions: ["documents:export", "documents:get", "documents:search"],
+		collections: [resources.name, website.name],
+	});
 
 	if (process.argv.includes("--raw")) {
 		// eslint-disable-next-line no-console

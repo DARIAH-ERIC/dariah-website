@@ -45,8 +45,8 @@ Browser → typesense cluster.
 
 - ✅ Latency: **25–48 ms** p50, either region.
 - ✅ Results, url and inputs can change together (see 2B).
-- ❌ Needs a search-only, scoped typesense key shipped to the browser, and `sendApiKeyAsQueryParam: true` (typesense-js
-  sends a header by default, which costs a cors preflight per distinct url).
+- ❌ Needs a search-only, scoped typesense key shipped to the browser. `@acdh-oeaw/typesense-lib` only sends it in a
+  header, which costs a cors preflight per distinct url.
 - ❌ First load still needs server-rendered results for seo (unfiltered pages are indexed page by page) and first paint,
   so this is really **C**.
 

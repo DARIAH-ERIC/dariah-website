@@ -1,29 +1,14 @@
 import { log } from "@acdh-oeaw/lib";
 
-import { createSearchAdminService } from "#/lib/search/admin.ts";
-import { env } from "#/scripts/search/env.ts";
-
-const admin = createSearchAdminService({
-	apiKey: env.TYPESENSE_ADMIN_API_KEY,
-	nodes: [
-		{
-			host: env.NEXT_PUBLIC_TYPESENSE_HOST,
-			port: env.NEXT_PUBLIC_TYPESENSE_PORT,
-			protocol: env.NEXT_PUBLIC_TYPESENSE_PROTOCOL,
-		},
-	],
-	collections: {
-		resources: env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_RESOURCES,
-		website: env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_WEBSITE,
-	},
-});
+import { createCollection, resources, website } from "#/scripts/search/collections.ts";
 
 async function main() {
-	(await admin.collections.resources.create()).unwrap();
-	log.success(`Successfully created collection "${env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_RESOURCES}".`);
-
-	(await admin.collections.website.create()).unwrap();
-	log.success(`Successfully created collection "${env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME_WEBSITE}".`);
+	await Promise.all(
+		[resources, website].map(async (collection) => {
+			await createCollection(collection);
+			log.success(`Successfully created collection "${collection.name}".`);
+		}),
+	);
 }
 
 main().catch((error: unknown) => {

@@ -33,7 +33,7 @@ import { SearchTracker } from "#/app/(app)/(default)/_components/search-tracker.
 import { searchParams as resourcesSearchParams } from "#/app/(app)/(default)/resources/resource-catalogue/search-params.ts";
 import { useWebsiteTypeLabels } from "#/app/(app)/(default)/search/_components/type-labels.ts";
 import { WebsiteSearchForm } from "#/app/(app)/(default)/search/_components/website-search-form.tsx";
-import { searchParams, searchTypes } from "#/app/(app)/(default)/search/search-params.ts";
+import { searchParams } from "#/app/(app)/(default)/search/search-params.ts";
 import { Breadcrumbs } from "#/components/breadcrumbs.tsx";
 import { ContentBlocks } from "#/components/content-blocks.tsx";
 import { NoResults } from "#/components/no-results.tsx";
@@ -44,7 +44,9 @@ import { searchWebsite } from "#/lib/data/search.ts";
 import { createMetadata } from "#/lib/metadata.ts";
 import { href, unsafeHref } from "#/lib/navigation/href.ts";
 import { Link } from "#/lib/navigation/link.tsx";
-import type { WebsiteDocument, WebsiteDocumentType, WebsiteSearchResult } from "#/lib/search/index.ts";
+import type { WebsiteDocument } from "#/lib/search/collections/website.ts";
+import { type WebsiteDocumentType, websiteDocumentTypes } from "#/lib/search/document-types.ts";
+import type { WebsiteSearchResult } from "#/lib/search/queries.ts";
 
 interface SearchPageProps extends PageProps<"/search"> {}
 
@@ -138,7 +140,7 @@ async function SearchResults(props: Pick<SearchPageProps, "searchParams">): Prom
 			<SearchForm query={q} type={type} />
 			{result != null ? <SearchResultsList page={page} query={q} result={result} type={type} /> : null}
 			<SearchTracker
-				count={result?.pagination.total ?? 0}
+				count={result?.total ?? 0}
 				filters={{ type: type != null ? [type] : [] }}
 				keyword={q}
 				name="search"
@@ -160,7 +162,7 @@ function SearchResultsList(
 
 	const t = useTranslations();
 
-	const total = result.pagination.total;
+	const total = result.total;
 
 	const heading = (
 		<h2 className="text-title-4">
@@ -174,7 +176,7 @@ function SearchResultsList(
 	 * Like a list with results, the count as its heading, so the page's outline doesn't change with the query. The
 	 * resource catalogue is suggested as well: research tools and publications are searched there, not here.
 	 */
-	if (result.items.length === 0) {
+	if (result.documents.length === 0) {
 		return (
 			<section className="mbs-12">
 				{heading}
@@ -220,18 +222,18 @@ function SearchResultsList(
 		<section className="mbs-12">
 			{heading}
 			<ul className="mbs-10 flex flex-col gap-y-12" role="list">
-				{result.items.map(({ document }) => (
+				{result.documents.map((document) => (
 					<li key={document.id}>
 						<SearchResult document={document} />
 					</li>
 				))}
 			</ul>
-			{result.pagination.totalPages > 1 ? (
+			{result.totalPages > 1 ? (
 				<Pagination
 					className="mbs-16"
 					hrefFor={(page) => href({ pathname: "/search", searchParams: searchParams.encode({ q: query, type, page }) })}
 					page={page}
-					pages={result.pagination.totalPages}
+					pages={result.totalPages}
 				/>
 			) : null}
 		</section>
@@ -368,7 +370,7 @@ function SearchForm(props: Readonly<{ query: string; type?: WebsiteDocumentType 
 				name="type"
 				options={[
 					{ id: "", label: t("All categories") },
-					...searchTypes.map((type) => {
+					...websiteDocumentTypes.map((type) => {
 						return { id: type, label: typeLabels[type] };
 					}),
 				]}
