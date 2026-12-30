@@ -175,7 +175,6 @@ async function OpportunitiesResults(props: Pick<OpportunitiesPageProps, "searchP
  * wraps the results too, so the spinner can sit between the filters and the list, at its end.
  *
  * The filters are native selects, styled like the search page's category: the form submits their values as they are.
- * Without javascript, a change does not submit, so a submit button stands in for it.
  */
 /**
  * The same layout as `OpportunitiesResults` while the list loads: the filters, with their labels and a box for each
