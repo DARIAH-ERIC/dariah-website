@@ -53,7 +53,7 @@ function mirrorInertToAriaHidden(): void {
  * from here, and without it a mocked request reaches the real api - e.g. a newsletter subscription.
  *
  * The proxy turns off the server's incremental cache, so `instant()` tests need a server without it - see
- * `tasks/05-e2e-known-issues.md`.
+ * `e2e/readme.md`.
  *
  * @see {@link https://github.com/microsoft/playwright/issues/36938}
  */
