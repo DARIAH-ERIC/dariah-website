@@ -1,9 +1,11 @@
 "use server";
 
 import { getExtracted as getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import * as v from "valibot";
 
 import * as api from "#/lib/api/endpoints.ts";
+import { getClientIp } from "#/lib/get-client-ip.ts";
 
 export type SubscribeFormState =
 	| { status: "idle" }
@@ -30,7 +32,12 @@ export async function subscribe(_state: SubscribeFormState, formData: FormData):
 
 	const { email } = input.output;
 
-	const result = await api.subscribeToNewsletter.request({ body: { email } });
+	const clientIp = getClientIp(await headers());
+
+	const result = await api.subscribeToNewsletter.request({
+		body: { email },
+		headers: clientIp != null ? { "x-client-ip": clientIp } : undefined,
+	});
 
 	if (result.isErr()) {
 		const error = result.error;
