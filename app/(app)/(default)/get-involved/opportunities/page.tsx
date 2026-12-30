@@ -171,12 +171,6 @@ async function OpportunitiesResults(props: Pick<OpportunitiesPageProps, "searchP
 }
 
 /**
- * A `get` form, so a filtered list is a url the user can share; the list updates as soon as a filter changes. The form
- * wraps the results too, so the spinner can sit between the filters and the list, at its end.
- *
- * The filters are native selects, styled like the search page's category: the form submits their values as they are.
- */
-/**
  * The same layout as `OpportunitiesResults` while the list loads: the filters, with their labels and a box for each
  * select, the number of results, and a few placeholder cards.
  */
@@ -201,6 +195,12 @@ function OpportunitiesResultsSkeleton(): ReactNode {
 	);
 }
 
+/**
+ * A `get` form, so a filtered list is a url the user can share; the list updates as soon as a filter changes. The form
+ * wraps the results too, so the spinner can sit between the filters and the list, at its end.
+ *
+ * The filters are the same `Select` as the search page's category, whose values the form submits as they are.
+ */
 function OpportunitiesForm(
 	props: Readonly<{ children: ReactNode; source?: OpportunitySource; status?: OpportunityStatus }>,
 ): ReactNode {
