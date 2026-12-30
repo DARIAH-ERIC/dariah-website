@@ -15,9 +15,6 @@ lockfile:
 
 minimumReleaseAge: 720
 
-minimumReleaseAgeExclude:
-  - '@acdh-oeaw/typesense-lib@0.2.0'
-
 patchedDependencies:
   '@react-aria/optimize-locales-plugin': patches/@react-aria__optimize-locales-plugin.patch
   next: patches/next.patch
