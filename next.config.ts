@@ -38,7 +38,7 @@ const config: NextConfig = {
 		cachedNavigations: true,
 		/**
 		 * Enables `instant()` e2e assertions against a local production build; never true in a real deploy. See
-		 * `instant-nav.rig.md`.
+		 * `e2e/readme.md`.
 		 */
 		// oxlint-disable-next-line node/no-process-env
 		exposeTestingApiInProductionBuild: process.env.EXPOSE_TESTING_API === "1",
@@ -50,7 +50,7 @@ const config: NextConfig = {
 		 *
 		 * Not tied to `EXPOSE_TESTING_API`: the proxy turns off the incremental cache in `next start`, so no prerendered
 		 * page is served from the build - a dynamic route's page is the route's generic shell, resumed per request - and
-		 * `instant()` tests fail against such a server. See `tasks/05-e2e-known-issues.md`.
+		 * `instant()` tests fail against such a server. See `e2e/readme.md`.
 		 */
 		// oxlint-disable-next-line node/no-process-env
 		testProxy: process.env.E2E_TEST_PROXY === "1",
