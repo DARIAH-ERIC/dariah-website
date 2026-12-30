@@ -14,8 +14,7 @@ import { redirects } from "#/configs/redirects.config.ts";
  *
  * Kept in the browser bundle too, rather than sent with the html by `<LocalizedStringProvider>`: its inline script only
  * runs when the html is parsed, so not when a document is rendered in the browser - e.g. after a failed server render,
- * whose response is next's bare error document - and react aria's components then throw on the missing strings. See
- * `tasks/06-react-aria-strings-after-server-error.md`.
+ * whose response is next's bare error document - and react aria's components then throw on the missing strings.
  */
 const localeOptimization = optimizeLocales.turbopack({ locales: languages });
 
