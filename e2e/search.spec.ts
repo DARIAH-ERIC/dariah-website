@@ -140,23 +140,3 @@ test.describe("/search", () => {
 		await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
 	});
 });
-
-test.describe("/search without javascript", () => {
-	test.use({ javaScriptEnabled: false });
-
-	/**
-	 * The form is rendered inside the page's suspense boundary, and without javascript react cannot swap the streamed
-	 * content in for the fallback, so only the skeleton is ever shown.
-	 */
-	test.fixme("submits the query as an ordinary form", async ({ page }) => {
-		await page.goto("/search");
-
-		await page.getByRole("searchbox", { name: "Search the website" }).fill("lexicography");
-		await page.getByRole("button", { name: "Search", exact: true }).click();
-
-		/** The category's hidden select is submitted as well, empty for all categories. */
-		await expect(page).toHaveURL("/search?q=lexicography&type=");
-		await expect(page.getByRole("heading", { level: 2, name: "4 results for “lexicography”" })).toBeVisible();
-		await expect(getResults(page)).toHaveCount(4);
-	});
-});

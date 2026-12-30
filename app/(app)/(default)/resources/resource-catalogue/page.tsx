@@ -140,6 +140,16 @@ function ResourcesResultsSkeleton(): ReactNode {
 }
 
 async function ResourcesResults(props: Pick<ResourceCataloguePageProps, "searchParams">): Promise<ReactNode> {
+	/**
+	 * Before the search params, so the names are saved with the prerendered page. After them, they would be read at
+	 * request time, where `"use cache"` may keep nothing on Vercel, and fetched from the api again for every search.
+	 */
+	const [consortia, activeWorkingGroups, inactiveWorkingGroups] = await Promise.all([
+		getNationalConsortia(),
+		getWorkingGroups("active"),
+		getWorkingGroups("inactive"),
+	]);
+
 	const query = searchParams.safeParse(await props.searchParams);
 
 	if (!query.success) {
@@ -148,12 +158,7 @@ async function ResourcesResults(props: Pick<ResourceCataloguePageProps, "searchP
 
 	const { q, type: types, consortium: nationalConsortia, "working-group": workingGroups, page } = query.output;
 
-	const [result, consortia, activeWorkingGroups, inactiveWorkingGroups] = await Promise.all([
-		searchResources({ query: q, types, nationalConsortia, workingGroups, page }),
-		getNationalConsortia(),
-		getWorkingGroups("active"),
-		getWorkingGroups("inactive"),
-	]);
+	const result = await searchResources({ query: q, types, nationalConsortia, workingGroups, page });
 
 	/** Facet values are knowledge-base slugs; resolve them to names, falling back to the slug for unknown ones. */
 	const consortiumLabels = new Map(consortia.map((consortium) => [consortium.slug, consortium.name]));

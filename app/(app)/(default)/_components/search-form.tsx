@@ -23,8 +23,7 @@ interface SearchFormProps extends Omit<ComponentProps<typeof Form>, "action" | "
 /**
  * A `get` search form which submits on every change - each keystroke and each toggled filter - so results update as the
  * user types. Not debounced, because typesense responds fast enough; the router drops stale navigations. Submissions
- * replace the history entry instead of adding one per keystroke, and keep the scroll position. Without javascript it
- * still works as an ordinary form with a submit button.
+ * replace the history entry instead of adding one per keystroke, and keep the scroll position.
  *
  * While a search is in flight the previous results stay on screen, and a spinner shows they are about to be replaced.
  */

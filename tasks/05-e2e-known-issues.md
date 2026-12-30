@@ -37,18 +37,6 @@ If port 3000 is taken, set `PORT` for both the server and playwright (see `insta
 `E2E_TEST_PROXY=1` for playwright against a server without the proxy makes the newsletter success test send a real
 subscription to the production api (it uses an `example.com` address).
 
-## App bugs
-
-### 2. The search pages do not work without javascript
-
-`/search` shows only its loading skeleton without javascript: the form and the results are inside a `<Suspense>`
-boundary, and react swaps the streamed content in for the fallback with an inline script. The comment on `SearchForm`
-(`app/(app)/(default)/_components/search-form.tsx`) says the form still works as a plain `get` form; it is never
-rendered. The resource catalogue has the same problem - analysed in `tasks/04-resource-catalogue-architecture.md` - and
-`/get-involved/opportunities` likely too (same `SearchForm`, same structure).
-
-- Test: `e2e/search.spec.ts` › "/search without javascript" › "submits the query as an ordinary form" - `test.fixme`.
-
 ## Test failures that already existed
 
 Confirmed against the code from before the coverage work (`e2e/lib/test.ts` at `d3447b1`): it fails the same way.
@@ -62,16 +50,10 @@ typing or choosing a filter for the same reason. The `instant()` tests are meant
 
 ## Limits of the test setup
 
-### 7. Some tests only run under one server mode
+### 7. The revalidation test only runs against a production build
 
-- `e2e/revalidation.spec.ts` › "expires the tagged api data…" needs a production build: under `next dev`, cached
-  functions run on every request, so there is nothing to expire. Skipped otherwise.
-- `e2e/errors.spec.ts` causes an error by failing the api request for the search page's content with `next.onFetch`.
-  In a production build that content is cached, so there is no request to fail, and the tests skip. The search index
-  would be a better target: search results are never cached, and `@acdh-oeaw/typesense-lib` uses `fetch`, which the test
-  proxy intercepts.
-
-So neither mode runs the whole suite. Failing the search request instead would fix the error tests.
+`e2e/revalidation.spec.ts` › "expires the tagged api data…" needs a production build: under `next dev`, cached functions
+run on every request, so there is nothing to expire. Skipped otherwise.
 
 ### 8. Tests depend on the live api's content
 

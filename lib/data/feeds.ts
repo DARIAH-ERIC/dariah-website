@@ -224,10 +224,11 @@ export function getEventsFeedCacheControl(now: Date): string {
  * The events feed as an icalendar feed for calendar apps to subscribe to: every event not yet over, and those which
  * ended in the last `calendarFeedHistoryMonths`, relative to `today`, `YYYY-MM-DD`. Unlike the rss feed it is not
  * capped, since a calendar app shows exactly what the feed holds and drops whatever is missing from it. `today` is read
- * at request time by the feed's route, so an entry is cached per day.
+ * at request time by the feed's route, so an entry is cached per day, and kept in the platform's shared cache, like the
+ * rss feed's - see `getEventsFeed`.
  */
 export async function getEventsCalendarFeed(today: string): Promise<string> {
-	"use cache";
+	"use cache: remote";
 	cacheLife("content");
 	cacheTag(...api.getEvents.cacheTags(), ...api.getSiteMetadata.cacheTags());
 
